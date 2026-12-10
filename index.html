@@ -270,7 +270,11 @@ dialog.cv::backdrop{background:rgba(0,30,26,.7)}
 .key{flex:1;position:relative;height:70px;border:0;border-radius:12px;background:linear-gradient(180deg,#fbfdfc,#dfe9e5);box-shadow:0 7px 0 #8fa59e,0 9px 12px rgba(0,0,0,.4);cursor:pointer;display:grid;place-items:center;transition:transform .09s,box-shadow .09s;padding:0}
 .key img{width:34px;height:34px;object-fit:contain;pointer-events:none}
 .key .gl{font:800 14px 'Inter Tight',system-ui,sans-serif;color:var(--green)}
-.key.w2{flex:2}.key.w3{flex:4}
+.key.w2{flex:2}.key.w3{flex:4}.key.w15{flex:1.5}
+.key.mod{background:linear-gradient(180deg,#c9d6d1,#a9bab4);box-shadow:0 7px 0 #6c827b,0 9px 12px rgba(0,0,0,.4)}
+.key.mod.down,.key.mod:active{box-shadow:0 1px 0 #6c827b,0 2px 4px rgba(0,0,0,.4)}
+.key .ml{font:700 13px Inter,system-ui,sans-serif;color:#1d2d29;align-self:end;justify-self:start;padding:0 0 8px 10px;text-transform:lowercase}
+.key.spc .gl{letter-spacing:.02em}
 .key.down,.key:active{transform:translateY(6px);box-shadow:0 1px 0 #8fa59e,0 2px 4px rgba(0,0,0,.4);background:linear-gradient(180deg,#e6f5c8,#cfe8b0)}
 .screen{background:var(--green);color:#fff;border-radius:18px;padding:20px;min-height:360px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
 .shd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
@@ -435,7 +439,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band alt" id="skills"><div class="wrap">
 <h2>The keyboard I work on</h2>
-<p class="lead">Press a key to see how the tool is used day to day, with a real key click. Left alone, it types by itself.</p>
+<p class="lead">Press a tool key to see it used day to day. Esc stops a demo, Enter replays it, Tab jumps to the next tool, Ctrl pauses auto-typing.</p>
 <div class="kbwrap">
 <div class="desk"><div class="kbd" id="kbd" role="group" aria-label="Skills keyboard"></div></div>
 <div class="screen" id="screen" aria-live="polite"></div>
@@ -684,21 +688,24 @@ grafana:{t:'chart',title:'Payments API · p95 latency · last 15 minutes',unit:'
 opentelemetry:{t:'trace',title:'Trace 4bf92f35 · POST /v1/charges · 212 ms',spans:[['api-gateway',0,100],['payments-api',6,88],['fraud-score (gRPC)',12,30],['postgres INSERT',46,18],['kafka publish',68,8],['card-network call',20,24]]},
 PE:{t:'pipe',title:'Golden path · new service in 15 minutes',steps:['Backstage template chosen','Repo, CI and security gates created','Terraform namespace and secrets provisioned','Argo CD app synced','Service live with SLO dashboard']}
 };
-const rows=[['azure','aws','gcp','kubernetes','openshift','docker','helm'],['terraform','ansible','argocd','flux','github','gitlab','azuredevops'],['githubactions','jenkins','sonarqube','snyk','trivy','vault','backstage'],['openai','mlflow','databricks','kafka','python','go','prometheus'],['opentelemetry','PE','grafana','copilot']];
+const rows=[['esc','azure','aws','gcp','kubernetes','openshift','docker','helm'],['tab','terraform','ansible','argocd','flux','github','gitlab','azuredevops'],['githubactions','jenkins','sonarqube','snyk','trivy','vault','backstage','enter'],['shift','openai','mlflow','databricks','kafka','python','go','prometheus'],['ctrl','opentelemetry','PE','grafana','copilot','alt']];
+const MOD={esc:['esc','w1'],tab:['tab ⇥','w15'],enter:['enter ↵','w15'],shift:['shift ⇧','w2'],ctrl:['ctrl','w15'],alt:['alt','w15']};
 const kbd=document.getElementById('kbd'),screen=document.getElementById('screen');
-kbd.innerHTML=rows.map(r=>`<div class="krow">${r.map(k=>k==='PE'?`<button type="button" class="key w3" data-k="PE"><span class="gl">Platform Engineering</span></button>`:`<button type="button" class="key" data-k="${k}" aria-label="${N[k]}"><img src="${ic(k)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('');
-const keys=[...kbd.querySelectorAll('.key')];
+kbd.innerHTML=rows.map(r=>`<div class="krow">${r.map(k=>k==='PE'?`<button type="button" class="key w3 spc" data-k="PE" aria-label="Space: Platform Engineering"><span class="gl">Platform Engineering</span></button>`:MOD[k]?`<button type="button" class="key mod ${MOD[k][1]}" data-m="${k}" aria-label="${k}"><span class="ml">${MOD[k][0]}</span></button>`:`<button type="button" class="key" data-k="${k}" aria-label="${N[k]}"><img src="${ic(k)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('');
+const keys=[...kbd.querySelectorAll('.key[data-k]')],allKeys=[...kbd.querySelectorAll('.key')];
 let AC=null,snd=true;
 const nb=(ctx,dur)=>{const n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b};
 const burst=(t,{f,q=1,type='bandpass',dur=.03,decay=.015,gain=.5})=>{const s=AC.createBufferSource();s.buffer=nb(AC,dur);const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(gain*1.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+decay);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+dur)};
 const tone=(t,f1,f2,dur,gain)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(gain*1.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.01)};
-const clickSnd=(big)=>{if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.005,v=1+(Math.random()-.5)*.12,lo=big?.7:1;
-burst(t,{f:4200*v,q:1.4,dur:.012,decay:.009,gain:.55});
-burst(t+.006,{f:2600*v,q:6,dur:.02,decay:.018,gain:.18});
-burst(t+.009,{f:320*v*lo,q:3.5,dur:.05,decay:.045,gain:.9});
-burst(t+.009,{f:1100*lo,type:'lowpass',q:.7,dur:.04,decay:.03,gain:.35});
-tone(t+.009,190*v*lo,110*lo,.035,.22);
-const r=t+.085+Math.random()*.02;burst(r,{f:3000*v,q:1.8,dur:.01,decay:.008,gain:.22});burst(r+.004,{f:520*v*lo,q:3,dur:.03,decay:.025,gain:.3})}catch(e){}};
+const clickSnd=(kind='key',vol=1)=>{if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.005,v=1+(Math.random()-.5)*.12;
+const P={key:{lo:1,hi:1,body:.9,rel:.085},mod:{lo:.82,hi:.85,body:1,rel:.09},enter:{lo:.72,hi:.8,body:1.1,rel:.1,rattle:1},space:{lo:.55,hi:.7,body:1.25,rel:.12,rattle:1}}[kind];
+burst(t,{f:4200*v*P.hi,q:1.4,dur:.012,decay:.009,gain:.55*vol});
+burst(t+.006,{f:2600*v*P.hi,q:6,dur:.02,decay:.018,gain:.18*vol});
+burst(t+.009,{f:320*v*P.lo,q:3.5,dur:.06,decay:.045*P.body,gain:.9*P.body*vol});
+burst(t+.009,{f:1100*P.lo,type:'lowpass',q:.7,dur:.05,decay:.03*P.body,gain:.35*vol});
+tone(t+.009,190*v*P.lo,110*P.lo,.035*P.body,.22*vol);
+if(P.rattle){burst(t+.016,{f:1800*v,q:9,dur:.03,decay:.022,gain:.16*vol});burst(t+.03,{f:1450*v,q:9,dur:.025,decay:.018,gain:.1*vol})}
+const r=t+P.rel+Math.random()*.02;burst(r,{f:3000*v*P.hi,q:1.8,dur:.01,decay:.008,gain:.22*vol});burst(r+.004,{f:520*v*P.lo,q:3,dur:.03,decay:.025*P.body,gain:.3*vol});if(P.rattle)burst(r+.01,{f:1700*v,q:9,dur:.02,decay:.015,gain:.08*vol})}catch(e){}};
 let timers=[],curK='',busyUntil=0;
 const later=(f,ms)=>{const id=setTimeout(f,reduce?0:ms);timers.push(id);return id};
 const clear=()=>{timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]};
@@ -715,11 +722,16 @@ else if(d.t==='chat'){box.innerHTML=`<div class="cq">${d.q}</div><div class="ca"
 else if(d.t==='chart'){box.innerHTML=`<div class="ptitle mono">${d.title}</div><div class="cht"><svg viewBox="0 0 300 110" preserveAspectRatio="none"><polyline points=""/></svg><b class="cv"></b></div>`;const pl=box.querySelector('polyline'),cvv=box.querySelector('.cv');const v=[];let n=0;const iv=setInterval(()=>{n++;let x=d.base+(Math.random()-.5)*2*d.jit;if(d.spike&&n>18&&n<24)x+=420-Math.abs(21-n)*120;v.push(x);if(v.length>40)v.shift();pl.setAttribute('points',v.map((y,i)=>`${i*300/39},${105-Math.min(1,y/650)*100}`).join(' '));cvv.textContent=Math.round(x)+' '+d.unit;cvv.classList.toggle('hot',x>300)},reduce?100000:220);timers.push(iv)}
 else if(d.t==='trace'){box.innerHTML=`<div class="ptitle mono">${d.title}</div>`+d.spans.map(s=>`<div class="spn"><span>${s[0]}</span><div><i style="left:${s[1]}%;width:${s[2]}%"></i></div></div>`).join('');[...box.querySelectorAll('.spn')].forEach((e,j)=>later(()=>e.classList.add('in'),150+j*300))}};
 screen.addEventListener('click',e=>{if(e.target.id==='snd'){snd=!snd;e.target.textContent=snd?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',snd)}});
-const press=(b,user)=>{b.classList.add('down');setTimeout(()=>b.classList.remove('down'),160);if(user)clickSnd(b.dataset.k==='PE');play(b.dataset.k)};
+const kindOf=b=>b.dataset.k==='PE'?'space':b.dataset.m==='enter'?'enter':b.dataset.m?'mod':'key';
+let autoOn=true;
+const press=(b,user)=>{b.classList.add('down');setTimeout(()=>b.classList.remove('down'),160);if(user)clickSnd(kindOf(b));else if(AC&&AC.state==='running')clickSnd(kindOf(b),.55);if(b.dataset.k){play(b.dataset.k);return}
+const m=b.dataset.m,k=curK;if(m==='esc'){clear();curK='';screen.querySelector('#demo').innerHTML='<div class="tm"><div><span class="cp">$</span> ^C</div><div>demo stopped · press any tool key</div></div>'}
+else if(m==='enter'){curK='';play(k||'PE')}else if(m==='tab'){const i=keys.findIndex(x=>x.dataset.k===k);curK='';play(keys[(i+1)%keys.length].dataset.k)}
+else if(m==='ctrl'||m==='alt'){autoOn=!autoOn;const s=screen.querySelector('small');if(s)s.innerHTML=`Auto-typing <b style="color:${autoOn?'#3fd08a':'#f6c66b'}">${autoOn?'on':'paused'}</b> · Ctrl toggles it`}};
 let lastUser=0,auto=null,ai=0;const order=keys.map((_,i)=>i).sort(()=>Math.random()-.5);
-kbd.addEventListener('click',e=>{const b=e.target.closest('.key');if(b){lastUser=Date.now();curK='';press(b,true)}});
-kbd.addEventListener('mouseover',e=>{const b=e.target.closest('.key');if(b&&matchMedia('(hover:hover)').matches){lastUser=Date.now();play(b.dataset.k)}});
-const tick=()=>{if(Date.now()-lastUser<12000||Date.now()<busyUntil)return;press(keys[order[ai++%order.length]],false)};
+kbd.addEventListener('click',e=>{const b=e.target.closest('.key');if(b){lastUser=Date.now();curK=b.dataset.k?'':curK;press(b,true)}});
+kbd.addEventListener('mouseover',e=>{const b=e.target.closest('.key[data-k]');if(b&&matchMedia('(hover:hover)').matches){lastUser=Date.now();play(b.dataset.k)}});
+const tick=()=>{if(!autoOn||Date.now()-lastUser<12000||Date.now()<busyUntil)return;press(keys[order[ai++%order.length]],false)};
 play('PE');
 if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){if(!auto)auto=setInterval(tick,800)}else{clearInterval(auto);auto=null}})});io.observe(kbd)}
 

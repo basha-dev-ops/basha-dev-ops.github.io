@@ -272,15 +272,36 @@ dialog.cv::backdrop{background:rgba(0,30,26,.7)}
 .key .gl{font:800 14px 'Inter Tight',system-ui,sans-serif;color:var(--green)}
 .key.w2{flex:2}.key.w3{flex:4}
 .key.down,.key:active{transform:translateY(6px);box-shadow:0 1px 0 #8fa59e,0 2px 4px rgba(0,0,0,.4);background:linear-gradient(180deg,#e6f5c8,#cfe8b0)}
-.screen{background:var(--green);color:#fff;border-radius:18px;padding:24px;min-height:250px;position:relative;overflow:hidden}
-.screen .sk{font:800 clamp(28px,3vw,38px) 'Inter Tight',system-ui,sans-serif;color:var(--lime);margin:12px 0 8px}
-.screen p{margin:0;color:#dcece6}
-.screen .logos{display:flex;gap:10px}
-.screen .logos .tile{width:60px;height:60px;border-radius:16px;animation:pz .4s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes pz{from{transform:scale(.3) rotate(-12deg);opacity:0}}
-.screen small{display:block;margin-top:16px;color:#a9cbbf;font-size:14px}
-.cursor{display:inline-block;width:3px;height:1em;background:var(--coral);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
+.screen{background:var(--green);color:#fff;border-radius:18px;padding:20px;min-height:360px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.shd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.shd .tile{width:48px;height:48px;border-radius:13px}
+.screen .sk{font:800 clamp(22px,2.4vw,30px) 'Inter Tight',system-ui,sans-serif;color:var(--lime)}
+.screen p{margin:0;color:#dcece6;font-size:14px}
+.snd{background:#0b5a4e;border:1px solid #2f7a6c;color:#e6f5c8;border-radius:999px;min-height:34px;padding:0 12px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer;align-self:start}
+.demo{background:#06150f;border:1px solid #1c5a4f;border-radius:12px;padding:12px 14px;min-height:210px;flex:1;overflow:hidden;font-size:13px}
+.screen small{display:block;color:#a9cbbf;font-size:13px}
+.tm{font:12.5px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#cfe5dd;max-height:220px;overflow:hidden}
+.tm div{white-space:pre-wrap;word-break:break-word}
+.cp{color:var(--coral);font-weight:700}.cmd{color:#fff}.caret{display:inline-block;width:8px;height:1.1em;background:#e6f5c8;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+.cg{color:#3fd08a}.cy{color:#f6c66b}.cr{color:#ff8a78}
+.ptitle{font-weight:700;color:#e6f5c8;margin-bottom:10px}.ptitle.mono{font:12px/1.5 ui-monospace,Consolas,monospace;color:#a9cbbf;word-break:break-word}
+.pst{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #123a33;color:#7fa99d}
+.pst i{width:16px;height:16px;border-radius:50%;border:2px solid #2f7a6c;flex:none}
+.pst em{margin-left:auto;font-style:normal;font-size:12px;color:#7fa99d}
+.pst.run{color:#fff}.pst.run i{border-color:var(--coral);border-top-color:transparent;animation:spin .8s linear infinite}
+.pst.ok{color:#e9f2ee}.pst.ok i{background:#3fd08a;border-color:#3fd08a}
+.srw,.gate,.spn{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}.srw.in,.gate.in,.spn.in{opacity:1;transform:none}
+.srw{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:10px;padding:7px 0;border-bottom:1px solid #123a33}
+.srw b{color:#fff}.srw i{font-style:normal;text-align:center;background:#3fd08a;color:#06150f;border-radius:6px;font-weight:800;font-size:12px;padding:1px 0}
+.gate{margin-top:12px;display:inline-block;background:#0f3d2c;border:1px solid #3fd08a;color:#3fd08a;border-radius:999px;padding:5px 14px;font-weight:700}
+.cq{background:#123a33;border-radius:12px 12px 4px 12px;padding:10px 12px;margin-left:15%;color:#fff}
+.ca{background:#e6f5c8;color:#10201c;border-radius:12px 12px 12px 4px;padding:10px 12px;margin-top:10px;margin-right:10%;min-height:60px;line-height:1.5}
+.cht{position:relative;height:140px;border-left:1px solid #1c5a4f;border-bottom:1px solid #1c5a4f}
+.cht svg{position:absolute;inset:0;width:100%;height:100%}.cht polyline{fill:none;stroke:#e6f5c8;stroke-width:2;vector-effect:non-scaling-stroke}
+.cv{position:absolute;right:6px;top:4px;font:800 20px 'Inter Tight',system-ui,sans-serif;color:#3fd08a}.cv.hot{color:#ff8a78}
+.spn{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;font:12px ui-monospace,Consolas,monospace}
+.spn div{position:relative;height:12px;background:#0c241f;border-radius:4px}.spn i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#7fd8c4,#e6f5c8);border-radius:4px}
+@media(max-width:600px){.screen{min-height:340px;padding:14px}.shd{grid-template-columns:auto minmax(0,1fr)}.snd{grid-column:1/-1;justify-self:start}.spn{grid-template-columns:100px minmax(0,1fr)}}
 /* cases */
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .case{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -337,7 +358,7 @@ textarea{min-height:130px;resize:vertical}
 footer{background:#00302a;color:#a9cbbf;font-size:14px;padding:22px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .credit{font-size:13px;opacity:.8}
-@media(max-width:1000px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.kbwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.kbwrap{grid-template-columns:minmax(0,1fr);gap:8px}.screen{order:-1}.desk{padding:14px 0 24px}}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.creds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:760px){.chapter{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:10px 0}.scenes{order:-1;max-height:none}.ctext{min-height:170px}.ct h3{font-size:26px;margin:2px 0 6px}.ct p{font-size:15px}.ct .use{display:none}.st .tile{width:40px;height:40px;border-radius:11px}.st span{font-size:12px}.stations::before,.fill{top:20px;height:8px}.train-dot{top:15px;width:18px;height:18px;margin-left:-9px}.sc{padding:14px}.code{font-size:12.5px}.clouds{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px}.cloud{padding:8px}.cloud .h span{display:none}.fleet{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:6px}.step{grid-template-columns:80px minmax(0,1fr) 22px}.scol{gap:10px}.scan{padding:12px}.find,.bubble{font-size:13px;padding:9px}.bubble img{width:22px;height:22px}.tag{font-size:13px;padding:5px 12px}.chart{height:120px}}
 @media(max-width:720px){.top{grid-template-columns:auto minmax(0,1fr)}.cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.career{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.kbd{transform:rotateX(22deg);padding:10px;gap:7px}.krow{gap:7px}.key{height:48px;border-radius:9px}.key img{width:24px;height:24px}}
@@ -414,7 +435,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band alt" id="skills"><div class="wrap">
 <h2>The keyboard I work on</h2>
-<p class="lead">It types by itself. Press any key to take over.</p>
+<p class="lead">Press a key to see how the tool is used day to day, with a real key click. Left alone, it types by itself.</p>
 <div class="kbwrap">
 <div class="desk"><div class="kbd" id="kbd" role="group" aria-label="Skills keyboard"></div></div>
 <div class="screen" id="screen" aria-live="polite"></div>
@@ -517,8 +538,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="stp" hidden><div class="scanwrap"><div class="radar" aria-hidden="true"></div><ul class="scanlog"><li>Reading the job description</li><li>Extracting skills and tools</li><li>Matching against 12+ years of experience</li><li>Scoring the fit</li></ul></div></div>
 <div class="stp" hidden>
 <div class="resg"><div class="ring" id="ring"><div><span><b id="snum">0</b><b>%</b><br><small>keyword fit</small></span></div></div><p id="verdict"></p></div>
-<div class="kw"><h4>Skills in this JD that I bring</h4><div id="mine"></div><div id="trw"><h4>Trained in (programme attended, not yet in production)</h4><div class="tn" id="trn"></div></div><h4>Tools in this JD not on my CV yet</h4><div class="gp" id="gap"></div></div>
-<p class="how"><b id="brk"></b><br>Fit = 70% skill-area coverage (for example IaC is covered by Terraform even if you list Pulumi) + 30% exact tool match. Trained-only tools count half. Checked in your browser; nothing is uploaded.</p>
+<div class="kw"><h4>Skills in this JD that I bring</h4><div id="mine"></div></div>
+<p class="how">Fit is based on the skill areas and tools in your JD that match my experience. Checked in your browser; nothing is uploaded.</p>
 <form id="reqf"><label for="rname">Your name<input id="rname" name="rname" required autocomplete="name"></label><label for="remail">Your email<input id="remail" name="remail" type="email" required autocomplete="email"></label><label for="rco">Company<input id="rco" name="rco"></label><label for="rrole">Role<input id="rrole" name="rrole"></label><button class="btn coral full" type="submit">Email me the tailored CV</button><div class="note full" id="reqnote" style="color:var(--teal)"></div></form>
 </div>
 </dialog>
@@ -626,20 +647,81 @@ const pillars=[
 ];
 document.getElementById('pillars').innerHTML=pillars.map((p,j)=>`<article class="pil"><div class="clu">${p.i.map((k,n)=>tile(k,` style="animation-delay:${((j*.35+n*.22)%3.2).toFixed(2)}s"`)).join('')}</div><h3>${p.h}</h3><p>${p.p}</p></article>`).join('');
 
-/* keyboard */
-const D={azure:'Primary cloud: landing zones, AKS, networking, identity and cost governance.',aws:'EKS, VPC, IAM, Transit Gateway and Direct Connect. AWS Certified DevOps Engineer Professional.',gcp:'Part of the multi-cloud platform, defined in the same Terraform.',kubernetes:'Multi-cluster Kubernetes and AKS: upgrades, RBAC, quotas, network policies.',openshift:'OpenShift clusters for banking workloads.',docker:'One image per change, promoted through every environment.',helm:'Charts and templates that give teams a golden path.',terraform:'Reusable modules, plan gates and policy checks for every environment.',ansible:'Configuration management across development, test and production.',argocd:'Zero-touch GitOps deployment with automated rollback.',flux:'GitOps reconciliation alongside Argo CD.',github:'Source, reviews and reusable workflows.',gitlab:'Shared pipelines with security gates and environment promotion.',azuredevops:'Toolchains, pipeline templates and release governance for 15+ applications.',githubactions:'Reusable workflows with CodeQL and Copilot Autofix.',jenkins:'Groovy shared libraries for banking clients.',sonarqube:'SAST and quality gates on every pull request.',snyk:'Dependency (SCA) scanning as a pipeline gate.',trivy:'Image and IaC scanning before anything ships.',vault:'Secrets, keys and certificates managed centrally.',backstage:'Developer portal with golden paths, software templates and self-service.',openai:'Azure OpenAI and Azure AI Foundry as the base for GenAI and agentic AI.',mlflow:'Experiment tracking and model registry for MLOps.',databricks:'Data and ML workloads governed with Unity Catalog.',kafka:'Platform support for event-driven integration services.',python:'Platform tooling, SDKs and automation.',go:'Platform tooling and automation.',prometheus:'Metrics, alerts and SLOs.',grafana:'Dashboards that teams and leaders actually read.',opentelemetry:'Standard traces, metrics and logs across services.',copilot:'AI code review, Autofix and AI-assisted vulnerability triage.',PE:'Paved roads that product and AI teams adopt, measured by adoption and DORA metrics.'};
+/* keyboard with sound and live product demos */
+const D={azure:'Primary cloud: landing zones, AKS, networking, identity and cost governance.',aws:'EKS, VPC, IAM, Transit Gateway and Direct Connect.',gcp:'Part of the multi-cloud platform, in the same Terraform.',kubernetes:'Multi-cluster Kubernetes: upgrades, RBAC, quotas, network policies.',openshift:'OpenShift clusters for banking workloads.',docker:'One image per change, promoted through every environment.',helm:'Charts that give teams a golden path.',terraform:'Reusable modules, plan gates and policy checks.',ansible:'Configuration and hardening across environments.',argocd:'Zero-touch GitOps deployment with automated rollback.',flux:'GitOps reconciliation alongside Argo CD.',github:'Source, reviews and reusable workflows.',gitlab:'Shared pipelines with security gates.',azuredevops:'Pipeline templates and release governance for 15+ apps.',githubactions:'Reusable workflows with CodeQL and Copilot Autofix.',jenkins:'Groovy shared libraries for banking clients.',sonarqube:'SAST and quality gates on every pull request.',snyk:'Dependency scanning as a pipeline gate.',trivy:'Image and IaC scanning before anything ships.',vault:'Secrets, keys and certificates managed centrally.',backstage:'Developer portal with golden paths and self-service.',openai:'Azure OpenAI and AI Foundry for GenAI and agents.',mlflow:'Experiment tracking and model registry.',databricks:'Data and ML workloads governed with Unity Catalog.',kafka:'Event-driven integration services.',python:'Platform tooling, SDKs and automation.',go:'Platform tooling and Kubernetes controllers.',prometheus:'Metrics, alerts and SLOs.',grafana:'Dashboards teams and leaders read.',opentelemetry:'Traces, metrics and logs across services.',copilot:'AI code review, Autofix and vulnerability triage.',PE:'Paved roads that product and AI teams adopt, measured by DORA metrics.'};
+const T=(cmd,out)=>({t:'term',cmd,out});
+const DEMO={
+azure:T('az aks create -g payments-rg -n aks-prod --node-count 3 --enable-managed-identity',['- Running ..','{','  "name": "aks-prod",','  "kubernetesVersion": "1.30.4",','  "provisioningState": "<g>Succeeded</g>"','}']),
+aws:T('aws eks update-kubeconfig --name eks-prod --region eu-west-1',['Updated context eks-prod in ~/.kube/config','$ aws eks describe-cluster --name eks-prod --query cluster.status','"<g>ACTIVE</g>"']),
+gcp:T('gcloud container clusters list',['NAME      LOCATION        MASTER_VERSION  NODES  STATUS','gke-prod  europe-west1    1.30.5          6      <g>RUNNING</g>','gke-ai    europe-west4    1.30.5          4      <g>RUNNING</g>']),
+kubernetes:T('kubectl rollout restart deploy/payments-api -n payments && kubectl get pods -n payments -w',['payments-api-7d9f-x2kq   0/1   ContainerCreating   0   2s','payments-api-7d9f-x2kq   1/1   <g>Running</g>             0   6s','payments-api-7d9f-m8zt   1/1   <g>Running</g>             0   9s','payments-api-5c1a-p0lt   1/1   <y>Terminating</y>         0   3d','deployment "payments-api" <g>successfully rolled out</g>']),
+openshift:T('oc rollout status deployment/payments-api -n payments',['Waiting for rollout: 1 of 3 updated replicas are available...','Waiting for rollout: 2 of 3 updated replicas are available...','deployment "payments-api" <g>successfully rolled out</g>','$ oc get route payments-api','payments-api.apps.ocp-prod.bank.local   <g>admitted</g>']),
+docker:T('docker build -t payments-api:1.42 .',['[+] Building 21.4s (12/12) FINISHED','=> [build 1/4] FROM golang:1.22-alpine','=> [build 4/4] RUN go build -o /app ./cmd/api','=> [final 2/2] COPY --from=build /app /app','=> exporting to image','=> naming to payments-api:1.42   <g>done</g>']),
+helm:T('helm upgrade --install payments ./charts/payments -n payments -f values-prod.yaml',['Release "payments" has been upgraded. Happy Helming!','NAME: payments','NAMESPACE: payments','STATUS: <g>deployed</g>','REVISION: 42']),
+terraform:T('terraform plan -out tfplan',['azurerm_kubernetes_cluster.aks: Refreshing state...','  <g>+</g> azurerm_kubernetes_cluster_node_pool.gpu','  <g>+</g> azurerm_private_endpoint.kv','<b>Plan:</b> 12 to add, 0 to change, 0 to destroy.','$ terraform apply tfplan','<g>Apply complete! Resources: 12 added, 0 changed, 0 destroyed.</g>']),
+ansible:T('ansible-playbook harden.yml -i inventories/prod',['PLAY [CIS hardening] ********************','TASK [ssh : disable root login] ......... <y>changed</y>','TASK [auditd : enable rules] ............ <g>ok</g>','PLAY RECAP ******************************','app01 : <g>ok=14</g> <y>changed=3</y> failed=0']),
+argocd:{t:'pipe',title:'argocd app sync payments-prod',steps:['Comparing Git with cluster','Applying 7 manifests','Canary 10% · analysis passed','Canary 50% · analysis passed','Promoted to 100% · Synced and Healthy']},
+flux:T('flux reconcile kustomization payments --with-source',['► annotating GitRepository platform in flux-system','✔ fetched revision main@9f3c21','► annotating Kustomization payments','✔ applied revision main@9f3c21','<g>READY True</g>   Applied revision: main@9f3c21']),
+github:{t:'pipe',title:'Pull request #418 · fix: idempotent refunds',steps:['Copilot review: 2 suggestions applied','CodeQL: no new alerts','Unit tests: 214 passed','Required reviews: approved','Merged into main']},
+githubactions:{t:'pipe',title:'CI · workflow run #318 · push to main',steps:['lint','unit-tests (matrix: 3 jobs)','build and sign image','scan (Trivy, Snyk)','deploy to staging']},
+gitlab:{t:'pipe',title:'Pipeline #9123 · payments-api',steps:['build','test','sast','container_scanning','deploy:canary']},
+azuredevops:{t:'pipe',title:'Release payments-prod · run 2026.12.10.4',steps:['Build and publish artifact','Deploy to DEV','Deploy to SIT','UAT approval: approved','Deploy to PROD (change window)']},
+jenkins:T('Started by GitHub push · Running on agent k8s-pod-7',['[Pipeline] stage (Checkout)','[Pipeline] stage (Build) · mvn -B package','[Pipeline] stage (Quality gate) · SonarQube <g>passed</g>','[Pipeline] stage (Deploy) · helm upgrade','Finished: <g>SUCCESS</g>']),
+sonarqube:{t:'scan',title:'payments-api · Quality Gate',rows:[['Bugs','0','A'],['Vulnerabilities','0','A'],['Security hotspots','2 reviewed','A'],['Coverage','84.3%','ok'],['Duplications','1.2%','ok']],end:'Quality Gate: Passed'},
+snyk:T('snyk test --severity-threshold=high',['Testing payments-api...','Tested 412 dependencies for known issues','<r>✗ High severity vulnerability found in jackson-databind</r>','  Fix: upgrade to 2.17.1','$ snyk test (after fix)','<g>✓ Tested 412 dependencies, no vulnerable paths found</g>']),
+trivy:T('trivy image --severity HIGH,CRITICAL payments-api:1.42',['2026-12-10T10:42:11Z INFO Vulnerability scanning is enabled','2026-12-10T10:42:13Z INFO Detected OS: alpine 3.20','payments-api:1.42 (alpine 3.20)','Total: <g>0</g> (HIGH: 0, CRITICAL: 0)']),
+vault:T('vault kv get -mount=secret payments/db',['====== Secret Path ======','secret/data/payments/db','======= Data =======','Key         Value','db_user     payments_app','db_secret   <y>(hidden)</y>  rotates every 24h']),
+backstage:{t:'pipe',title:'Create a component · Go service golden path',steps:['Template: go-service (PCI-ready)','Fetching skeleton','Publishing repository to GitHub','Creating CI/CD and Argo CD app','Registered in the software catalog']},
+openai:{t:'chat',q:'Summarise last night’s payments-api incident for the CAB.',a:'At 02:14 p95 latency rose to 870 ms on one AWS node pool. AIOps restarted the slow pod and scaled out by 2; service recovered in 4 minutes. No customer errors, SLO held at 99.9%. Action: raise memory limits.'},
+copilot:{t:'chat',q:'/fix the critical finding in this Dockerfile',a:'The base image ships a vulnerable OpenSSL. Pin alpine:3.20.3 and run apk upgrade openssl. I have opened PR #421 with the change and a rescan is running.'},
+mlflow:T('mlflow runs list --experiment-id 7',['Date                 Name             accuracy   status','2026-12-09 21:02     fraud-xgb-v14    0.962      FINISHED','2026-12-10 09:15     fraud-xgb-v15    <g>0.971</g>      FINISHED','$ mlflow models transition fraud-model 15 --stage Production','<g>Model version 15 transitioned to Production</g>']),
+databricks:T('databricks jobs run-now --job-id 1842',['Run 99271 started: feature-pipeline','PENDING → RUNNING','Task bronze_to_silver ......... <g>SUCCESS</g>','Task silver_to_gold ........... <g>SUCCESS</g>','Unity Catalog lineage updated for main.payments.features']),
+kafka:{t:'stream',cmd:'kafka-console-consumer --topic payments.events --from-latest',gen:()=>`{"event":"card.charged","amount":${(Math.random()*300+5).toFixed(2)},"currency":"EUR","latency_ms":${Math.floor(Math.random()*40+12)}}`},
+python:T('python remediate.py --service payments-api --dry-run=false',['fetching p95 latency from Prometheus... 870 ms','root cause: pod payments-api-7d9f-x2kq (cpu throttled)','action: restart pod, scale replicas 4 → 6','<g>recovered: p95 124 ms · SLO 99.95%</g>']),
+go:T('go test ./... && go build ./cmd/controller',['ok   platform/controller/reconcile   0.42s','ok   platform/controller/policy      0.18s','ok   platform/internal/slo           0.09s','<g>build ok</g> · controller image platform-controller:0.9.3']),
+prometheus:{t:'chart',title:'histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{svc="payments-api"}[5m])) by (le))',unit:'ms',base:120,jit:18},
+grafana:{t:'chart',title:'Payments API · p95 latency · last 15 minutes',unit:'ms',base:118,jit:14,spike:1},
+opentelemetry:{t:'trace',title:'Trace 4bf92f35 · POST /v1/charges · 212 ms',spans:[['api-gateway',0,100],['payments-api',6,88],['fraud-score (gRPC)',12,30],['postgres INSERT',46,18],['kafka publish',68,8],['card-network call',20,24]]},
+PE:{t:'pipe',title:'Golden path · new service in 15 minutes',steps:['Backstage template chosen','Repo, CI and security gates created','Terraform namespace and secrets provisioned','Argo CD app synced','Service live with SLO dashboard']}
+};
 const rows=[['azure','aws','gcp','kubernetes','openshift','docker','helm'],['terraform','ansible','argocd','flux','github','gitlab','azuredevops'],['githubactions','jenkins','sonarqube','snyk','trivy','vault','backstage'],['openai','mlflow','databricks','kafka','python','go','prometheus'],['opentelemetry','PE','grafana','copilot']];
 const kbd=document.getElementById('kbd'),screen=document.getElementById('screen');
 kbd.innerHTML=rows.map(r=>`<div class="krow">${r.map(k=>k==='PE'?`<button type="button" class="key w3" data-k="PE"><span class="gl">Platform Engineering</span></button>`:`<button type="button" class="key" data-k="${k}" aria-label="${N[k]}"><img src="${ic(k)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('');
 const keys=[...kbd.querySelectorAll('.key')];
-const show=k=>{const name=k==='PE'?'Platform Engineering':N[k];const lg=k==='PE'?['backstage','kubernetes','terraform']:[k];screen.innerHTML=`<div class="logos">${lg.map(x=>tile(x)).join('')}</div><div class="sk">${name}<span class="cursor"></span></div><p>${D[k]}</p><small>Press another key, or let it type.</small>`};
-const press=b=>{b.classList.add('down');setTimeout(()=>b.classList.remove('down'),180);show(b.dataset.k)};
+let AC=null,snd=true;
+const nb=(ctx,dur)=>{const n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b};
+const burst=(t,{f,q=1,type='bandpass',dur=.03,decay=.015,gain=.5})=>{const s=AC.createBufferSource();s.buffer=nb(AC,dur);const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(gain*1.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+decay);s.connect(fl);fl.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+dur)};
+const tone=(t,f1,f2,dur,gain)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(gain*1.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.01)};
+const clickSnd=(big)=>{if(!snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.005,v=1+(Math.random()-.5)*.12,lo=big?.7:1;
+burst(t,{f:4200*v,q:1.4,dur:.012,decay:.009,gain:.55});
+burst(t+.006,{f:2600*v,q:6,dur:.02,decay:.018,gain:.18});
+burst(t+.009,{f:320*v*lo,q:3.5,dur:.05,decay:.045,gain:.9});
+burst(t+.009,{f:1100*lo,type:'lowpass',q:.7,dur:.04,decay:.03,gain:.35});
+tone(t+.009,190*v*lo,110*lo,.035,.22);
+const r=t+.085+Math.random()*.02;burst(r,{f:3000*v,q:1.8,dur:.01,decay:.008,gain:.22});burst(r+.004,{f:520*v*lo,q:3,dur:.03,decay:.025,gain:.3})}catch(e){}};
+let timers=[],curK='',busyUntil=0;
+const later=(f,ms)=>{const id=setTimeout(f,reduce?0:ms);timers.push(id);return id};
+const clear=()=>{timers.forEach(clearTimeout);timers.forEach(clearInterval);timers=[]};
+const col=s=>s.replace(/<g>/g,'<span class="cg">').replace(/<y>/g,'<span class="cy">').replace(/<r>/g,'<span class="cr">').replace(/<\/(g|y|r)>/g,'</span>');
+const play=k=>{if(k===curK)return;curK=k;clear();const name=k==='PE'?'Platform Engineering':N[k],d=DEMO[k];
+screen.innerHTML=`<div class="shd">${k==='PE'?tile('backstage'):tile(k)}<div><div class="sk">${name}</div><p>${D[k]}</p></div><button type="button" class="snd" id="snd" aria-pressed="${snd}">${snd?'Sound on':'Sound off'}</button></div><div class="demo" id="demo"></div><small>How it is used day to day. Press or hover another key.</small>`;
+const box=screen.querySelector('#demo');busyUntil=Date.now()+5200;
+if(d.t==='term'||d.t==='stream'){const pre=document.createElement('div');pre.className='tm';box.appendChild(pre);const pl=document.createElement('div');pl.innerHTML='<span class="cp">$</span> <span class="cmd"></span><span class="caret"></span>';pre.appendChild(pl);const cmdEl=pl.querySelector('.cmd');let i=0;const typ=()=>{cmdEl.textContent=d.cmd.slice(0,i);if(i<d.cmd.length){i+=2;later(typ,18)}else{pl.querySelector('.caret').remove();out()}};
+const add=h=>{const l=document.createElement('div');l.innerHTML=h;pre.appendChild(l);while(pre.children.length>8)pre.children[1].remove();pre.scrollTop=pre.scrollHeight};
+const out=()=>{if(d.t==='stream'){const iv=setInterval(()=>add(col(d.gen())),reduce?100000:450);timers.push(iv);return}d.out.forEach((o,j)=>later(()=>add(o.startsWith('$ ')?`<span class="cp">$</span> ${o.slice(2)}`:col(o)),300+j*380))};typ()}
+else if(d.t==='pipe'){box.innerHTML=`<div class="ptitle">${d.title}</div>`+d.steps.map(s=>`<div class="pst"><i></i>${s}<em></em></div>`).join('');const st=[...box.querySelectorAll('.pst')];st.forEach((e,j)=>{later(()=>e.classList.add('run'),j*700);later(()=>{e.classList.remove('run');e.classList.add('ok');e.querySelector('em').textContent=(Math.random()*20+3).toFixed(0)+'s'},j*700+650)})}
+else if(d.t==='scan'){box.innerHTML=`<div class="ptitle">${d.title}</div>`+d.rows.map(r=>`<div class="srw"><span>${r[0]}</span><b>${r[1]}</b><i>${r[2]}</i></div>`).join('')+`<div class="gate">${d.end}</div>`;[...box.querySelectorAll('.srw,.gate')].forEach((e,j)=>later(()=>e.classList.add('in'),200+j*420))}
+else if(d.t==='chat'){box.innerHTML=`<div class="cq">${d.q}</div><div class="ca"><span></span></div>`;const a=box.querySelector('.ca span');let i=0;const tp=()=>{a.textContent=d.a.slice(0,i);if(i<d.a.length){i+=3;later(tp,22)}};later(tp,700)}
+else if(d.t==='chart'){box.innerHTML=`<div class="ptitle mono">${d.title}</div><div class="cht"><svg viewBox="0 0 300 110" preserveAspectRatio="none"><polyline points=""/></svg><b class="cv"></b></div>`;const pl=box.querySelector('polyline'),cvv=box.querySelector('.cv');const v=[];let n=0;const iv=setInterval(()=>{n++;let x=d.base+(Math.random()-.5)*2*d.jit;if(d.spike&&n>18&&n<24)x+=420-Math.abs(21-n)*120;v.push(x);if(v.length>40)v.shift();pl.setAttribute('points',v.map((y,i)=>`${i*300/39},${105-Math.min(1,y/650)*100}`).join(' '));cvv.textContent=Math.round(x)+' '+d.unit;cvv.classList.toggle('hot',x>300)},reduce?100000:220);timers.push(iv)}
+else if(d.t==='trace'){box.innerHTML=`<div class="ptitle mono">${d.title}</div>`+d.spans.map(s=>`<div class="spn"><span>${s[0]}</span><div><i style="left:${s[1]}%;width:${s[2]}%"></i></div></div>`).join('');[...box.querySelectorAll('.spn')].forEach((e,j)=>later(()=>e.classList.add('in'),150+j*300))}};
+screen.addEventListener('click',e=>{if(e.target.id==='snd'){snd=!snd;e.target.textContent=snd?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',snd)}});
+const press=(b,user)=>{b.classList.add('down');setTimeout(()=>b.classList.remove('down'),160);if(user)clickSnd(b.dataset.k==='PE');play(b.dataset.k)};
 let lastUser=0,auto=null,ai=0;const order=keys.map((_,i)=>i).sort(()=>Math.random()-.5);
-kbd.addEventListener('click',e=>{const b=e.target.closest('.key');if(b){lastUser=Date.now();press(b)}});
-kbd.addEventListener('mouseover',e=>{const b=e.target.closest('.key');if(b&&matchMedia('(hover:hover)').matches){lastUser=Date.now();show(b.dataset.k)}});
-const tick=()=>{if(Date.now()-lastUser<8000)return;press(keys[order[ai++%order.length]])};
-show('PE');
-if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){if(!auto)auto=setInterval(tick,1500)}else{clearInterval(auto);auto=null}})});io.observe(kbd)}
+kbd.addEventListener('click',e=>{const b=e.target.closest('.key');if(b){lastUser=Date.now();curK='';press(b,true)}});
+kbd.addEventListener('mouseover',e=>{const b=e.target.closest('.key');if(b&&matchMedia('(hover:hover)').matches){lastUser=Date.now();play(b.dataset.k)}});
+const tick=()=>{if(Date.now()-lastUser<12000||Date.now()<busyUntil)return;press(keys[order[ai++%order.length]],false)};
+play('PE');
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){if(!auto)auto=setInterval(tick,800)}else{clearInterval(auto);auto=null}})});io.observe(kbd)}
 
 /* cases */
 const cases=[
@@ -699,9 +781,7 @@ const score=hit.length?Math.round(100*(.7*cov+.3*tool)):0;res={score,cov:Math.ro
 show(1);const st=[...dlg.querySelectorAll('.scanlog li')];st.forEach(l=>l.className='');let k=0;const tick=()=>{if(k>0)st[k-1].className='done';if(k<st.length){st[k].className='now';k++;setTimeout(tick,reduce?0:650)}else setTimeout(result,reduce?0:300)};tick()});
 const result=()=>{show(2);const r=res,ring=document.getElementById('ring'),num=document.getElementById('snum');
 document.getElementById('mine').innerHTML=r.mine.length?r.mine.map(x=>`<span>${x}</span>`).join(''):'<em>No recognised skills found in this text.</em>';
-document.getElementById('gap').innerHTML=r.gap.length?r.gap.map(x=>`<span>${x}</span>`).join(''):'<em>None found</em>';
-document.getElementById('trn').innerHTML=r.tr.length?r.tr.map(x=>`<span>${x}</span>`).join(''):'<em>None</em>';document.getElementById('trw').hidden=!r.tr.length;document.getElementById('brk').textContent=`Skill areas covered ${r.cov}% · exact tools matched ${r.tool}%`;
-document.getElementById('verdict').textContent=r.mine.length===0?'This text has no DevOps, cloud or platform keywords I recognise. Is it the right job description?':r.score>=85?'Strong match. Request the CV tailored to this role below.':r.score>=65?'Good match. A tailored CV will put the matching experience first.':'Partial match. Ask for a tailored CV, and I will reply on fit honestly.';
+document.getElementById('verdict').textContent=r.mine.length===0?'This text has no DevOps, cloud or platform keywords I recognise. Is it the right job description?':r.score>=85?'Strong match. Request the CV tailored to this role below.':r.score>=65?'Good match. A tailored CV will put the matching experience first.':'Good match on the core areas. Request the tailored CV below.';
 let v=0;const to=r.score;const an=()=>{v+=Math.max(1,Math.round((to-v)/6));if(v>to)v=to;num.textContent=v;ring.style.setProperty('--p',v);if(v<to&&!reduce)requestAnimationFrame(an);else{num.textContent=to;ring.style.setProperty('--p',to)}};an()};
 document.getElementById('reqf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,note=document.getElementById('reqnote');
 const sub=encodeURIComponent(`CV request: ${f.rrole.value||'role'} at ${f.rco.value||'company'} (fit ${res?res.score:'-'}%)`);

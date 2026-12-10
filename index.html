@@ -243,6 +243,7 @@ dialog.cv::backdrop{background:rgba(0,30,26,.7)}
 .kw h4{margin:14px 0 6px;font:700 14px Inter,system-ui,sans-serif}
 .kw div{display:flex;flex-wrap:wrap;gap:6px}
 .kw span{font-size:13px;padding:4px 10px;border-radius:999px;background:#e3f4ea;color:#155c3a;border:1px solid #b9e2c9}
+.kw .tn span{background:#fff4e0;color:#7a4b00;border-color:#f3d49a}
 .kw .gp span{background:var(--panel);color:var(--mute);border-color:var(--rule)}
 .kw em{font-size:13px;color:var(--mute)}
 #reqf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
@@ -516,8 +517,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="stp" hidden><div class="scanwrap"><div class="radar" aria-hidden="true"></div><ul class="scanlog"><li>Reading the job description</li><li>Extracting skills and tools</li><li>Matching against 12+ years of experience</li><li>Scoring the fit</li></ul></div></div>
 <div class="stp" hidden>
 <div class="resg"><div class="ring" id="ring"><div><span><b id="snum">0</b><b>%</b><br><small>keyword fit</small></span></div></div><p id="verdict"></p></div>
-<div class="kw"><h4>Skills in this JD that I bring</h4><div id="mine"></div><h4>Skills in this JD not on my CV yet</h4><div class="gp" id="gap"></div></div>
-<p class="how">Fit = recognised skills in your JD that appear in my experience, out of all recognised skills in your JD. Checked in your browser; nothing is uploaded.</p>
+<div class="kw"><h4>Skills in this JD that I bring</h4><div id="mine"></div><div id="trw"><h4>Trained in (programme attended, not yet in production)</h4><div class="tn" id="trn"></div></div><h4>Tools in this JD not on my CV yet</h4><div class="gp" id="gap"></div></div>
+<p class="how"><b id="brk"></b><br>Fit = 70% skill-area coverage (for example IaC is covered by Terraform even if you list Pulumi) + 30% exact tool match. Trained-only tools count half. Checked in your browser; nothing is uploaded.</p>
 <form id="reqf"><label for="rname">Your name<input id="rname" name="rname" required autocomplete="name"></label><label for="remail">Your email<input id="remail" name="remail" type="email" required autocomplete="email"></label><label for="rco">Company<input id="rco" name="rco"></label><label for="rrole">Role<input id="rrole" name="rrole"></label><button class="btn coral full" type="submit">Email me the tailored CV</button><div class="note full" id="reqnote" style="color:var(--teal)"></div></form>
 </div>
 </dialog>
@@ -654,28 +655,34 @@ document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><
 /* CV request: paste a JD, get an honest keyword fit check, then request a tailored CV */
 {
 const V=[
-['Azure',['azure'],1],['AKS',['aks','azure kubernetes'],1],['AWS',['aws','amazon web services'],1],['EKS',['eks'],1],['GCP',['gcp','google cloud'],1],['Multi-cloud',['multi-cloud','multicloud','multi cloud'],1],
-['Kubernetes',['kubernetes','k8s'],1],['OpenShift',['openshift'],1],['Docker',['docker','container'],1],['Helm',['helm'],1],
-['Terraform',['terraform'],1],['Ansible',['ansible'],1],['Bicep',['bicep'],1],['ARM templates',['arm template'],1],['CloudFormation',['cloudformation'],1],['Infrastructure as Code',['infrastructure as code','iac'],1],
-['Argo CD',['argo cd','argocd','argo'],1],['Flux',['flux'],1],['GitOps',['gitops'],1],['CI/CD',['ci/cd','ci cd','continuous integration','continuous delivery','continuous deployment','pipeline'],1],
-['GitHub Actions',['github actions'],1],['GitHub',['github'],1],['GitLab',['gitlab'],1],['Jenkins',['jenkins'],1],['Azure DevOps',['azure devops'],1],['Groovy',['groovy'],1],['Maven',['maven'],1],['Git',['git'],1],
-['DevSecOps',['devsecops'],1],['SAST',['sast','static analysis'],1],['DAST',['dast'],1],['SCA',['sca','software composition','dependency scanning'],1],['SonarQube',['sonarqube','sonar'],1],['Snyk',['snyk'],1],['Trivy',['trivy'],1],['Checkov',['checkov'],1],['Vault',['vault','secrets management'],1],['Policy as code',['policy as code','policy-as-code','opa','gatekeeper','kyverno'],1],['Supply chain security',['sbom','cosign','supply chain','image signing'],1],
-['Prometheus',['prometheus'],1],['Grafana',['grafana'],1],['OpenTelemetry',['opentelemetry','otel'],1],['Observability',['observability','monitoring'],1],['SRE',['sre','site reliability'],1],['SLOs',['slo','slos','sla','error budget'],1],['Datadog',['datadog'],1],['Splunk',['splunk'],1],['Dynatrace',['dynatrace'],1],
-['Python',['python'],1],['Go',['golang','go lang'],1],['Bash',['bash','shell scripting'],1],['PowerShell',['powershell'],1],['Linux',['linux','rhel','red hat'],1],['Windows Server',['windows server'],1],['Active Directory',['active directory','entra id','azure ad'],1],
-['Backstage',['backstage'],1],['Platform engineering',['platform engineering','internal developer platform','developer platform','golden path'],1],['DORA metrics',['dora'],1],
-['MLOps',['mlops'],1],['LLMOps',['llmops'],1],['MLflow',['mlflow'],1],['Databricks',['databricks'],1],['Azure OpenAI',['azure openai','openai','ai foundry'],1],['GenAI',['genai','generative ai','llm'],1],['RAG',['rag','retrieval augmented'],1],['AI agents',['agentic','ai agent','mcp'],1],['AIOps',['aiops'],1],['AI coding assistants',['copilot','ai assisted','ai-assisted'],1],
-['Kafka',['kafka'],1],['API management',['api management','apim','api gateway','kong'],1],['FinOps',['finops','cost optimisation','cost optimization'],1],['Landing zones',['landing zone'],1],
-['PostgreSQL',['postgres','postgresql'],1],['Disaster recovery',['disaster recovery','backup','business continuity'],1],['Networking',['vnet','vpc','firewall','load balancer','dns','expressroute','direct connect'],1],['VMware',['vmware','hyper-v'],1],
-['PCI-DSS',['pci'],1],['ISO 27001',['iso 27001'],1],['SOX',['sox'],1],['ITIL',['itil','incident management','change management'],1],['ServiceNow',['servicenow'],1],
-['Banking and payments',['banking','bank','payments','fintech','financial services'],1],['Leadership',['leadership','team lead','mentor','stakeholder'],1],['Agile',['agile','scrum'],1],
-['Java',['java','spring boot'],0],['.NET',['.net','c#'],0],['Node.js',['node.js','nodejs'],0],['React',['react'],0],['Angular',['angular'],0],['TypeScript',['typescript'],0],['Rust',['rust'],0],['Scala',['scala'],0],
-['Pulumi',['pulumi'],0],['Chef',['chef'],0],['Puppet',['puppet'],0],['Crossplane',['crossplane'],0],['Spinnaker',['spinnaker'],0],['Tekton',['tekton'],0],['Harness',['harness'],0],['CircleCI',['circleci'],0],['Octopus Deploy',['octopus'],0],
-['Istio',['istio','service mesh'],0],['Linkerd',['linkerd'],0],['Nomad',['nomad'],0],['Consul',['consul'],0],['New Relic',['new relic'],0],['ELK',['elk','elasticsearch','logstash','kibana'],0],
-['SageMaker',['sagemaker'],0],['Vertex AI',['vertex ai'],0],['Bedrock',['bedrock'],0],['Kubeflow',['kubeflow'],0],['vLLM',['vllm'],0],['PyTorch',['pytorch'],0],['TensorFlow',['tensorflow'],0],['Spark',['spark'],0],['Airflow',['airflow'],0],['Snowflake',['snowflake'],0],
-['MongoDB',['mongodb'],0],['Cassandra',['cassandra'],0],['Redis',['redis'],0],['RabbitMQ',['rabbitmq'],0],['Oracle',['oracle'],0],['SAP',['sap'],0],['Mainframe',['mainframe','cobol'],0]
+['Azure',['azure'],1,'cloud'],['AKS',['aks','azure kubernetes'],1,'k8s'],['AWS',['aws','amazon web services'],1,'cloud'],['EKS',['eks'],1,'k8s'],['GCP',['gcp','google cloud'],1,'cloud'],['Multi-cloud',['multi-cloud','multicloud','multi cloud','multi-region','multi region'],1,'cloud'],
+['Kubernetes',['kubernetes','k8s','multi-cluster'],1,'k8s'],['OpenShift',['openshift'],1,'k8s'],['Kubernetes operators',['operator','crd','custom resource'],1,'k8s'],['Docker',['docker','container'],1,'k8s'],['Helm',['helm'],1,'k8s'],
+['Terraform',['terraform'],1,'iac'],['OpenTofu',['opentofu'],1,'iac'],['Ansible',['ansible'],1,'iac'],['Bicep',['bicep'],1,'iac'],['ARM templates',['arm template'],1,'iac'],['CloudFormation',['cloudformation'],1,'iac'],['Infrastructure as Code',['infrastructure as code','iac','drift detection'],1,'iac'],
+['Argo CD',['argo cd','argocd','argo'],1,'gitops'],['Flux',['flux'],1,'gitops'],['GitOps',['gitops'],1,'gitops'],['Progressive delivery',['canary','blue-green','blue green','rollback'],1,'gitops'],
+['CI/CD',['ci/cd','ci cd','continuous integration','continuous delivery','continuous deployment','pipeline'],1,'cicd'],['GitHub Actions',['github actions'],1,'cicd'],['GitHub',['github'],1,'cicd'],['GitLab',['gitlab'],1,'cicd'],['Jenkins',['jenkins'],1,'cicd'],['Azure DevOps',['azure devops'],1,'cicd'],['Groovy',['groovy'],1,'cicd'],['Maven',['maven'],1,'cicd'],['Git',['git'],1,'cicd'],
+['DevSecOps',['devsecops'],1,'sec'],['SAST',['sast','static analysis'],1,'sec'],['DAST',['dast'],1,'sec'],['SCA',['sca','software composition','dependency scanning'],1,'sec'],['SonarQube',['sonarqube','sonar'],1,'sec'],['Snyk',['snyk'],1,'sec'],['Trivy',['trivy'],1,'sec'],['Checkov',['checkov'],1,'sec'],['Vault',['vault','secrets management'],1,'sec'],['Policy as code',['policy as code','policy-as-code','opa','gatekeeper','kyverno'],1,'sec'],['Supply chain security',['sbom','cosign','supply chain','image signing'],1,'sec'],
+['Prometheus',['prometheus'],1,'obs'],['Grafana',['grafana'],1,'obs'],['OpenTelemetry',['opentelemetry','otel'],1,'obs'],['Observability',['observability','monitoring','telemetry'],1,'obs'],['Datadog',['datadog'],1,'obs'],['Splunk',['splunk'],1,'obs'],['Dynatrace',['dynatrace'],1,'obs'],
+['SRE',['sre','site reliability'],1,'sre'],['SLOs',['slo','slos','sli','slis','sla','error budget'],1,'sre'],['Chaos engineering',['chaos'],1,'sre'],['Incident response',['incident response','on-call','on call','postmortem'],1,'sre'],
+['Python',['python'],1,'lang'],['Bash',['bash','shell scripting'],1,'lang'],['PowerShell',['powershell'],1,'lang'],['Linux',['linux','rhel','red hat'],1,'os'],['Windows Server',['windows server'],1,'os'],['Active Directory',['active directory','entra id','azure ad'],1,'os'],
+['Backstage',['backstage'],1,'idp'],['Platform engineering',['platform engineering','internal developer platform','developer platform','golden path','self-service'],1,'idp'],['DORA metrics',['dora'],1,'idp'],
+['MLOps',['mlops'],1,'ai'],['LLMOps',['llmops'],1,'ai'],['MLflow',['mlflow'],1,'ai'],['Databricks',['databricks'],1,'data'],['Azure OpenAI',['azure openai','openai','ai foundry'],1,'ai'],['GenAI',['genai','generative ai','llm'],1,'ai'],['RAG',['rag','retrieval augmented'],1,'ai'],['AI agents',['agentic','ai agent','mcp','tool-calling','tool calling'],1,'ai'],['AIOps',['aiops','anomaly','remediation','self-healing'],1,'ai'],['AI coding assistants',['copilot','ai assisted','ai-assisted'],1,'ai'],
+['GPU infrastructure',['gpu'],1,'aiinfra'],['LiteLLM',['litellm'],1,'aiinfra'],
+['Kafka',['kafka','event-driven','event driven'],1,'integ'],['API management',['api management','apim','api gateway','kong'],1,'integ'],['FinOps',['finops','cost optimisation','cost optimization'],1,'cloud'],['Landing zones',['landing zone'],1,'cloud'],
+['PostgreSQL',['postgres','postgresql'],1,'db'],['Disaster recovery',['disaster recovery','backup','business continuity'],1,'sre'],['Networking',['vnet','vpc','firewall','load balancer','dns','expressroute','direct connect'],1,'net'],['VMware',['vmware','hyper-v'],1,'os'],
+['PCI-DSS',['pci'],1,'comp'],['ISO 27001',['iso 27001'],1,'comp'],['SOX',['sox'],1,'comp'],['ITIL',['itil','incident management','change management'],1,'itsm'],['ServiceNow',['servicenow','itsm','cmdb'],1,'itsm'],
+['Banking and payments',['banking','bank','payments','fintech','financial services'],1,'domain'],['Leadership',['leadership','team lead','mentor','stakeholder'],1,'lead'],['RFCs and standards',['rfc','rfcs','architecture review'],1,'lead'],['Agile',['agile','scrum'],1,'lead'],
+['Istio',['istio','service mesh'],2,'mesh'],['Cilium',['cilium'],2,'net'],['Linkerd',['linkerd'],0,'mesh'],
+['Java',['java','spring boot'],0,'app'],['.NET',['.net','c#'],0,'app'],['Node.js',['node.js','nodejs'],0,'app'],['React',['react'],0,'app'],['Angular',['angular'],0,'app'],['TypeScript',['typescript'],0,'app'],['Rust',['rust'],0,'app'],['Scala',['scala'],0,'app'],
+['Pulumi',['pulumi'],0,'iac'],['Chef',['chef'],0,'iac'],['Puppet',['puppet'],0,'iac'],['Crossplane',['crossplane'],0,'iac'],['Spinnaker',['spinnaker'],0,'cicd'],['Tekton',['tekton'],0,'cicd'],['Harness',['harness'],0,'cicd'],['CircleCI',['circleci'],0,'cicd'],['Octopus Deploy',['octopus'],0,'cicd'],
+['KEDA',['keda'],0,'k8s'],['Nomad',['nomad'],0,'k8s'],['Consul',['consul'],0,'net'],['New Relic',['new relic'],0,'obs'],['ELK',['elk','elasticsearch','logstash','kibana'],0,'obs'],['ClickHouse',['clickhouse'],0,'obs'],['Grafana Mimir / Tempo',['mimir','tempo'],0,'obs'],
+['Temporal',['temporal'],0,'integ'],['PagerDuty',['pagerduty','incident.io'],0,'itsm'],
+['SageMaker',['sagemaker'],0,'ai'],['Vertex AI',['vertex ai'],0,'ai'],['Bedrock',['bedrock'],0,'ai'],['Kubeflow',['kubeflow'],0,'aiinfra'],['vLLM',['vllm'],0,'aiinfra'],['Ray',['ray'],0,'aiinfra'],['Triton',['triton'],0,'aiinfra'],['PyTorch',['pytorch'],0,'ai'],['TensorFlow',['tensorflow'],0,'ai'],['Spark',['spark'],0,'data'],['Airflow',['airflow'],0,'data'],['Snowflake',['snowflake'],0,'data'],
+['MongoDB',['mongodb'],0,'db'],['Cassandra',['cassandra'],0,'db'],['Redis',['redis'],0,'db'],['RabbitMQ',['rabbitmq'],0,'integ'],['Oracle',['oracle'],0,'db'],['SAP',['sap'],0,'app'],['Mainframe',['mainframe','cobol'],0,'app']
 ];
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const RX=V.map(([l,ps,m])=>[l,new RegExp('(^|[^a-z0-9])('+ps.map(esc).join('|')+')s?(?![a-z0-9])','i'),m]);
+const RX=V.map(([l,ps,m,c])=>[l,new RegExp('(^|[^a-z0-9])('+ps.map(esc).join('|')+')s?(?![a-z0-9])','i'),m,c]);
+RX.push(['Go',/(^|[^a-z0-9])(golang|go)(?![a-z0-9]|-|\s+(live|to|through|beyond|ahead|further))/,1,'lang']);
+const CAT={};V.forEach(([l,p,m,c])=>{if(m)CAT[c]=Math.max(CAT[c]||0,m===1?1:.5)});CAT.lang=1;
 const dlg=document.getElementById('cvdlg'),jd=document.getElementById('jd'),wc=document.getElementById('wc'),go=document.getElementById('jdgo'),err=document.getElementById('jderr');
 const show=n=>dlg.querySelectorAll('.stp').forEach((s,i)=>s.hidden=i!==n);
 const words=()=>(jd.value.trim().match(/\S+/g)||[]).length;
@@ -686,12 +693,14 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 jd.addEventListener('input',()=>{const n=words();wc.textContent=n>=50?`${n.toLocaleString()} words ✓ (no upper limit)`:`${n} words · minimum 50`;wc.classList.toggle('okc',n>=50);go.disabled=n<50;if(n>=50)err.textContent=''});
 let res=null;
 go.addEventListener('click',()=>{const n=words();if(n<50){err.textContent=`Please paste the full job description: at least 50 words (now ${n}).`;return}
-const t=' '+jd.value.toLowerCase()+' ';const hit=RX.filter(r=>r[1].test(t));const mine=hit.filter(r=>r[2]),gap=hit.filter(r=>!r[2]);
-const score=hit.length?Math.round(100*mine.length/hit.length):0;res={score,mine:mine.map(r=>r[0]),gap:gap.map(r=>r[0])};
+const t=' '+jd.value.toLowerCase()+' ';const hit=RX.filter(r=>r[1].test(t));const mine=hit.filter(r=>r[2]===1),tr=hit.filter(r=>r[2]===2),gap=hit.filter(r=>!r[2]);
+const cats=[...new Set(hit.map(r=>r[3]))];const cov=cats.length?cats.reduce((s,c)=>s+(CAT[c]||0),0)/cats.length:0;const tool=hit.length?(mine.length+.5*tr.length)/hit.length:0;
+const score=hit.length?Math.round(100*(.7*cov+.3*tool)):0;res={score,cov:Math.round(cov*100),tool:Math.round(tool*100),mine:mine.map(r=>r[0]),tr:tr.map(r=>r[0]),gap:gap.map(r=>r[0])};
 show(1);const st=[...dlg.querySelectorAll('.scanlog li')];st.forEach(l=>l.className='');let k=0;const tick=()=>{if(k>0)st[k-1].className='done';if(k<st.length){st[k].className='now';k++;setTimeout(tick,reduce?0:650)}else setTimeout(result,reduce?0:300)};tick()});
 const result=()=>{show(2);const r=res,ring=document.getElementById('ring'),num=document.getElementById('snum');
 document.getElementById('mine').innerHTML=r.mine.length?r.mine.map(x=>`<span>${x}</span>`).join(''):'<em>No recognised skills found in this text.</em>';
 document.getElementById('gap').innerHTML=r.gap.length?r.gap.map(x=>`<span>${x}</span>`).join(''):'<em>None found</em>';
+document.getElementById('trn').innerHTML=r.tr.length?r.tr.map(x=>`<span>${x}</span>`).join(''):'<em>None</em>';document.getElementById('trw').hidden=!r.tr.length;document.getElementById('brk').textContent=`Skill areas covered ${r.cov}% · exact tools matched ${r.tool}%`;
 document.getElementById('verdict').textContent=r.mine.length===0?'This text has no DevOps, cloud or platform keywords I recognise. Is it the right job description?':r.score>=85?'Strong match. Request the CV tailored to this role below.':r.score>=65?'Good match. A tailored CV will put the matching experience first.':'Partial match. Ask for a tailored CV, and I will reply on fit honestly.';
 let v=0;const to=r.score;const an=()=>{v+=Math.max(1,Math.round((to-v)/6));if(v>to)v=to;num.textContent=v;ring.style.setProperty('--p',v);if(v<to&&!reduce)requestAnimationFrame(an);else{num.textContent=to;ring.style.setProperty('--p',to)}};an()};
 document.getElementById('reqf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,note=document.getElementById('reqnote');

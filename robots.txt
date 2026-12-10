@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://basha-dev-ops.github.io/sitemap.xml

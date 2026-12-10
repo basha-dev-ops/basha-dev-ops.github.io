@@ -73,10 +73,15 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .figs div{padding:16px 16px 0 0}
 .figs b{display:block;font:800 clamp(30px,3.6vw,44px) 'Inter Tight',system-ui,sans-serif;color:var(--lime);white-space:nowrap}
 .figs span{font-size:14px;color:#cfe5dd}
-.scrollhint{display:flex;align-items:center;gap:10px;margin-top:26px;color:var(--lime);font-weight:600;font-size:15px;text-decoration:none}
-.scrollhint i{width:22px;height:34px;border:2px solid var(--lime);border-radius:12px;position:relative}
-.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--lime);animation:wheel 1.6s infinite}
-@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+.scrollhint{display:inline-flex;align-items:center;gap:12px;margin-top:26px;color:var(--lime);font-weight:600;font-size:15px;text-decoration:none}
+.scrollhint .mouse{flex:none;color:var(--lime);animation:nudge 2.4s ease-in-out infinite}
+.scrollhint .whl{animation:wheel 1.4s cubic-bezier(.5,0,.5,1) infinite}
+.chev{display:grid;gap:1px;margin-left:-4px}
+.chev b{width:10px;height:10px;border-right:2.5px solid var(--coral);border-bottom:2.5px solid var(--coral);transform:rotate(45deg);animation:chev 1.4s infinite;opacity:0}
+.chev b+b{animation-delay:.2s}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes chev{0%{opacity:0;transform:translateY(-4px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(6px) rotate(45deg)}}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
 /* story */
 .story{position:relative;background:#002e28;color:#fff;height:700vh}
 .stage{position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:18px max(5vw,16px) 14px;max-width:1340px;margin:0 auto;overflow:hidden}
@@ -208,6 +213,43 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.term span{color:#7fa99d}.term .e{color:#ff8a78}.term .o{color:#3fd08a}.term b{color:#e6f5c8;font-weight:600}
 .live{display:flex;align-items:center;gap:6px;font-size:13px}.live b{color:var(--lime)}.live i{width:8px;height:8px;border-radius:50%;background:#3fd08a;box-shadow:0 0 0 4px rgba(63,208,138,.2);animation:blink 1.4s infinite}
 .scenes{max-height:520px!important}
+/* cv dialog */
+dialog.cv{border:0;border-radius:20px;padding:0;width:min(720px,calc(100% - 24px));max-height:calc(100svh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog.cv::backdrop{background:rgba(0,30,26,.7)}
+.cvh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;background:var(--green);color:#fff}
+.cvh h3{font-size:22px}
+.cvh button{background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.stp{padding:20px 22px 22px}
+.stp p{margin:0 0 12px;color:var(--mute)}
+#jd{width:100%;min-height:200px;border:1px solid var(--rule);border-radius:12px;padding:12px;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--panel);color:var(--ink);resize:vertical}
+.jdbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+#wc{font-size:14px;color:var(--mute)}#wc.okc{color:#1f9a5f;font-weight:700}
+#jderr{color:#c2412d;font-size:14px;min-height:1.3em;margin-top:6px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.scanwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:12px 0}
+.radar{width:120px;height:120px;border-radius:50%;border:3px solid var(--green);position:relative;overflow:hidden;background:repeating-radial-gradient(circle,transparent 0 18px,rgba(0,70,60,.15) 19px 20px)}
+.radar::after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(255,111,89,.55),transparent 30%);animation:spin 1.2s linear infinite;border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scanlog{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.scanlog li{color:var(--mute);padding-left:26px;position:relative}
+.scanlog li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;border:2px solid var(--rule)}
+.scanlog li.now{color:var(--ink);font-weight:600}.scanlog li.now::before{border-color:var(--coral);border-top-color:transparent;animation:spin .8s linear infinite}
+.scanlog li.done{color:var(--ink)}.scanlog li.done::before{background:#1f9a5f;border-color:#1f9a5f}
+.resg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{--p:0;width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--coral) calc(var(--p)*1%),var(--rule) 0);display:grid;place-items:center}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font:800 34px 'Inter Tight',system-ui,sans-serif}.ring small{font-size:12px;color:var(--mute)}
+#verdict{font-weight:600;color:var(--ink);margin:0}
+.kw h4{margin:14px 0 6px;font:700 14px Inter,system-ui,sans-serif}
+.kw div{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:13px;padding:4px 10px;border-radius:999px;background:#e3f4ea;color:#155c3a;border:1px solid #b9e2c9}
+.kw .gp span{background:var(--panel);color:var(--mute);border-color:var(--rule)}
+.kw em{font-size:13px;color:var(--mute)}
+#reqf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule)}
+#reqf label{color:var(--mute)}#reqf input{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+#reqf .full{grid-column:1/-1}
+.how{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:600px){.scanwrap,.resg{grid-template-columns:minmax(0,1fr);justify-items:center}#reqf{grid-template-columns:minmax(0,1fr)}.ring{width:110px;height:110px}.ring div{width:88px;height:88px}}
 /* practice areas */
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .pil{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
@@ -299,14 +341,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.chapter{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:10px 0}.scenes{order:-1;max-height:none}.ctext{min-height:170px}.ct h3{font-size:26px;margin:2px 0 6px}.ct p{font-size:15px}.ct .use{display:none}.st .tile{width:40px;height:40px;border-radius:11px}.st span{font-size:12px}.stations::before,.fill{top:20px;height:8px}.train-dot{top:15px;width:18px;height:18px;margin-left:-9px}.sc{padding:14px}.code{font-size:12.5px}.clouds{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px}.cloud{padding:8px}.cloud .h span{display:none}.fleet{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:6px}.step{grid-template-columns:80px minmax(0,1fr) 22px}.scol{gap:10px}.scan{padding:12px}.find,.bubble{font-size:13px;padding:9px}.bubble img{width:22px;height:22px}.tag{font-size:13px;padding:5px 12px}.chart{height:120px}}
 @media(max-width:720px){.top{grid-template-columns:auto minmax(0,1fr)}.cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.career{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.kbd{transform:rotateX(22deg);padding:10px;gap:7px}.krow{gap:7px}.key{height:48px;border-radius:9px}.key img{width:24px;height:24px}}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.photo{width:92px;height:92px;font-size:32px}nav .brand{font-size:16px}nav .btn{padding:0 14px;font-size:14px}.creds,.pillars{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row,.clu .tile,.sc *,.screen .logos .tile,.scrollhint i::after{animation:none!important}.ln,.track b{width:100%!important}.sugg,.pop,.box,.find,.alert{opacity:1!important;transform:none!important}.chart path{stroke-dashoffset:0}.split b{width:100%}.ribbon{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row,.clu .tile,.sc *,.screen .logos .tile,.scrollhint .mouse,.scrollhint .whl,.chev b{animation:none!important}.chev b{opacity:1}.ln,.track b{width:100%!important}.sugg,.pop,.box,.find,.alert{opacity:1!important;transform:none!important}.chart path{stroke-dashoffset:0}.split b{width:100%}.ribbon{overflow-x:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#top">Kadher Basha Ibrahim</a>
 <div class="links"><a href="#story">The story</a><a href="#recognition">Recognition</a><a href="#lead">What I lead</a><a href="#skills">Skills</a><a href="#work">Case studies</a><a href="#contact">Contact</a></div>
-<a class="btn coral" href="Kadher_Basha_Ibrahim_CV.pdf" download>Download CV</a>
+<a class="btn coral" href="#getcv" data-cv>Get my CV</a>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
@@ -330,7 +372,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div><b>~50%</b><span>fewer critical incidents</span></div>
 <div><b>~20%</b><span>productivity gain from AI in delivery and operations</span></div>
 </div>
-<a class="scrollhint" href="#story"><i></i>Scroll to follow one change from commit to production</a>
+<a class="scrollhint" href="#story"><svg class="mouse" width="30" height="46" viewBox="0 0 30 46" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="43" rx="13.5" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="15" y1="2" x2="15" y2="17" stroke="currentColor" stroke-width="2"/><line x1="2" y1="17" x2="28" y2="17" stroke="currentColor" stroke-width="2"/><rect class="whl" x="12.5" y="7" width="5" height="8" rx="2.5" fill="#ff6f59"/></svg><span class="chev" aria-hidden="true"><b></b><b></b></span>Scroll to follow one change from commit to production</a>
 </div></header>
 
 <section class="story" id="story" aria-label="The story of one change, from commit to production">
@@ -452,7 +494,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <li><span>Email</span><a href="mailto:kadherbasha.ibrahim@gmail.com">kadherbasha.ibrahim@gmail.com</a></li>
 <li><span>LinkedIn</span><a href="https://linkedin.com/in/kadherbasha">linkedin.com/in/kadherbasha</a></li>
 </ul>
-<a class="btn coral" href="Kadher_Basha_Ibrahim_CV.pdf" download>Download CV (PDF)</a>
+<a class="btn coral" href="#getcv" data-cv>Get my CV for your role</a>
 </div>
 <form id="form">
 <label for="fn">Your name<input id="fn" name="name" required autocomplete="name"></label>
@@ -464,6 +506,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </form>
 </div></section>
 
+<dialog class="cv" id="cvdlg" aria-labelledby="cvt">
+<div class="cvh"><h3 id="cvt">Get a CV tailored to your role</h3><button type="button" data-close aria-label="Close">×</button></div>
+<div class="stp"><p>Paste the job description. I will check how my experience matches it, then send you a CV tailored to the role.</p>
+<label for="jd" style="color:var(--ink);font-weight:600">Job description</label>
+<textarea id="jd" placeholder="Paste the full job description here (at least 50 words)"></textarea>
+<div id="jderr" role="alert"></div>
+<div class="jdbar"><span id="wc">0 / 50 words</span><button class="btn coral" id="jdgo" type="button" disabled>Check my fit</button></div></div>
+<div class="stp" hidden><div class="scanwrap"><div class="radar" aria-hidden="true"></div><ul class="scanlog"><li>Reading the job description</li><li>Extracting skills and tools</li><li>Matching against 12+ years of experience</li><li>Scoring the fit</li></ul></div></div>
+<div class="stp" hidden>
+<div class="resg"><div class="ring" id="ring"><div><span><b id="snum">0</b><b>%</b><br><small>keyword fit</small></span></div></div><p id="verdict"></p></div>
+<div class="kw"><h4>Skills in this JD that I bring</h4><div id="mine"></div><h4>Skills in this JD not on my CV yet</h4><div class="gp" id="gap"></div></div>
+<p class="how">Fit = recognised skills in your JD that appear in my experience, out of all recognised skills in your JD. Checked in your browser; nothing is uploaded.</p>
+<form id="reqf"><label for="rname">Your name<input id="rname" name="rname" required autocomplete="name"></label><label for="remail">Your email<input id="remail" name="remail" type="email" required autocomplete="email"></label><label for="rco">Company<input id="rco" name="rco"></label><label for="rrole">Role<input id="rrole" name="rrole"></label><button class="btn coral full" type="submit">Email me the tailored CV</button><div class="note full" id="reqnote" style="color:var(--teal)"></div></form>
+</div>
+</dialog>
 <footer><div class="wrap"><span>© 2026 Kadher Basha Ibrahim · Chennai, India</span><span class="credit">Tool logos are trademarks of their owners, shown to name the technologies I use. Icons: Devicon (MIT) and Simple Icons (CC0).</span></div></footer>
 
 <script>
@@ -593,6 +650,55 @@ const cases=[
 {t:'Cognizant',h:'Low-code, SaaS and RPA on the same pipeline',p:'Brought Power Platform solutions, Salesforce metadata and RPA bots under source control, with the same quality gates and promotion model as custom applications and APIs.',i:['azuredevops','git'],r:'3',rl:'asset types moved onto one governed pipeline model'}
 ];
 document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="tg"><span class="dot"></span>${c.t}</div><h3>${c.h}</h3><p>${c.p}</p><div class="ics">${c.i.map(k=>tile(k)).join('')}</div><div class="rs"><b>${c.r}</b><span>${c.rl}</span></div></article>`).join('');
+
+/* CV request: paste a JD, get an honest keyword fit check, then request a tailored CV */
+{
+const V=[
+['Azure',['azure'],1],['AKS',['aks','azure kubernetes'],1],['AWS',['aws','amazon web services'],1],['EKS',['eks'],1],['GCP',['gcp','google cloud'],1],['Multi-cloud',['multi-cloud','multicloud','multi cloud'],1],
+['Kubernetes',['kubernetes','k8s'],1],['OpenShift',['openshift'],1],['Docker',['docker','container'],1],['Helm',['helm'],1],
+['Terraform',['terraform'],1],['Ansible',['ansible'],1],['Bicep',['bicep'],1],['ARM templates',['arm template'],1],['CloudFormation',['cloudformation'],1],['Infrastructure as Code',['infrastructure as code','iac'],1],
+['Argo CD',['argo cd','argocd','argo'],1],['Flux',['flux'],1],['GitOps',['gitops'],1],['CI/CD',['ci/cd','ci cd','continuous integration','continuous delivery','continuous deployment','pipeline'],1],
+['GitHub Actions',['github actions'],1],['GitHub',['github'],1],['GitLab',['gitlab'],1],['Jenkins',['jenkins'],1],['Azure DevOps',['azure devops'],1],['Groovy',['groovy'],1],['Maven',['maven'],1],['Git',['git'],1],
+['DevSecOps',['devsecops'],1],['SAST',['sast','static analysis'],1],['DAST',['dast'],1],['SCA',['sca','software composition','dependency scanning'],1],['SonarQube',['sonarqube','sonar'],1],['Snyk',['snyk'],1],['Trivy',['trivy'],1],['Checkov',['checkov'],1],['Vault',['vault','secrets management'],1],['Policy as code',['policy as code','policy-as-code','opa','gatekeeper','kyverno'],1],['Supply chain security',['sbom','cosign','supply chain','image signing'],1],
+['Prometheus',['prometheus'],1],['Grafana',['grafana'],1],['OpenTelemetry',['opentelemetry','otel'],1],['Observability',['observability','monitoring'],1],['SRE',['sre','site reliability'],1],['SLOs',['slo','slos','sla','error budget'],1],['Datadog',['datadog'],1],['Splunk',['splunk'],1],['Dynatrace',['dynatrace'],1],
+['Python',['python'],1],['Go',['golang','go lang'],1],['Bash',['bash','shell scripting'],1],['PowerShell',['powershell'],1],['Linux',['linux','rhel','red hat'],1],['Windows Server',['windows server'],1],['Active Directory',['active directory','entra id','azure ad'],1],
+['Backstage',['backstage'],1],['Platform engineering',['platform engineering','internal developer platform','developer platform','golden path'],1],['DORA metrics',['dora'],1],
+['MLOps',['mlops'],1],['LLMOps',['llmops'],1],['MLflow',['mlflow'],1],['Databricks',['databricks'],1],['Azure OpenAI',['azure openai','openai','ai foundry'],1],['GenAI',['genai','generative ai','llm'],1],['RAG',['rag','retrieval augmented'],1],['AI agents',['agentic','ai agent','mcp'],1],['AIOps',['aiops'],1],['AI coding assistants',['copilot','ai assisted','ai-assisted'],1],
+['Kafka',['kafka'],1],['API management',['api management','apim','api gateway','kong'],1],['FinOps',['finops','cost optimisation','cost optimization'],1],['Landing zones',['landing zone'],1],
+['PostgreSQL',['postgres','postgresql'],1],['Disaster recovery',['disaster recovery','backup','business continuity'],1],['Networking',['vnet','vpc','firewall','load balancer','dns','expressroute','direct connect'],1],['VMware',['vmware','hyper-v'],1],
+['PCI-DSS',['pci'],1],['ISO 27001',['iso 27001'],1],['SOX',['sox'],1],['ITIL',['itil','incident management','change management'],1],['ServiceNow',['servicenow'],1],
+['Banking and payments',['banking','bank','payments','fintech','financial services'],1],['Leadership',['leadership','team lead','mentor','stakeholder'],1],['Agile',['agile','scrum'],1],
+['Java',['java','spring boot'],0],['.NET',['.net','c#'],0],['Node.js',['node.js','nodejs'],0],['React',['react'],0],['Angular',['angular'],0],['TypeScript',['typescript'],0],['Rust',['rust'],0],['Scala',['scala'],0],
+['Pulumi',['pulumi'],0],['Chef',['chef'],0],['Puppet',['puppet'],0],['Crossplane',['crossplane'],0],['Spinnaker',['spinnaker'],0],['Tekton',['tekton'],0],['Harness',['harness'],0],['CircleCI',['circleci'],0],['Octopus Deploy',['octopus'],0],
+['Istio',['istio','service mesh'],0],['Linkerd',['linkerd'],0],['Nomad',['nomad'],0],['Consul',['consul'],0],['New Relic',['new relic'],0],['ELK',['elk','elasticsearch','logstash','kibana'],0],
+['SageMaker',['sagemaker'],0],['Vertex AI',['vertex ai'],0],['Bedrock',['bedrock'],0],['Kubeflow',['kubeflow'],0],['vLLM',['vllm'],0],['PyTorch',['pytorch'],0],['TensorFlow',['tensorflow'],0],['Spark',['spark'],0],['Airflow',['airflow'],0],['Snowflake',['snowflake'],0],
+['MongoDB',['mongodb'],0],['Cassandra',['cassandra'],0],['Redis',['redis'],0],['RabbitMQ',['rabbitmq'],0],['Oracle',['oracle'],0],['SAP',['sap'],0],['Mainframe',['mainframe','cobol'],0]
+];
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const RX=V.map(([l,ps,m])=>[l,new RegExp('(^|[^a-z0-9])('+ps.map(esc).join('|')+')s?(?![a-z0-9])','i'),m]);
+const dlg=document.getElementById('cvdlg'),jd=document.getElementById('jd'),wc=document.getElementById('wc'),go=document.getElementById('jdgo'),err=document.getElementById('jderr');
+const show=n=>dlg.querySelectorAll('.stp').forEach((s,i)=>s.hidden=i!==n);
+const words=()=>(jd.value.trim().match(/\S+/g)||[]).length;
+const open=e=>{e.preventDefault();show(0);err.textContent='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>jd.focus(),50)};
+document.querySelectorAll('[data-cv]').forEach(a=>a.addEventListener('click',open));
+dlg.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open')));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+jd.addEventListener('input',()=>{const n=words();wc.textContent=`${n} / 50 words`;wc.classList.toggle('okc',n>=50);go.disabled=n<50;if(n>=50)err.textContent=''});
+let res=null;
+go.addEventListener('click',()=>{const n=words();if(n<50){err.textContent=`Please paste the full job description: at least 50 words (now ${n}).`;return}
+const t=' '+jd.value.toLowerCase()+' ';const hit=RX.filter(r=>r[1].test(t));const mine=hit.filter(r=>r[2]),gap=hit.filter(r=>!r[2]);
+const score=hit.length?Math.round(100*mine.length/hit.length):0;res={score,mine:mine.map(r=>r[0]),gap:gap.map(r=>r[0])};
+show(1);const st=[...dlg.querySelectorAll('.scanlog li')];st.forEach(l=>l.className='');let k=0;const tick=()=>{if(k>0)st[k-1].className='done';if(k<st.length){st[k].className='now';k++;setTimeout(tick,reduce?0:650)}else setTimeout(result,reduce?0:300)};tick()});
+const result=()=>{show(2);const r=res,ring=document.getElementById('ring'),num=document.getElementById('snum');
+document.getElementById('mine').innerHTML=r.mine.length?r.mine.map(x=>`<span>${x}</span>`).join(''):'<em>No recognised skills found in this text.</em>';
+document.getElementById('gap').innerHTML=r.gap.length?r.gap.map(x=>`<span>${x}</span>`).join(''):'<em>None found</em>';
+document.getElementById('verdict').textContent=r.mine.length===0?'This text has no DevOps, cloud or platform keywords I recognise. Is it the right job description?':r.score>=85?'Strong match. Request the CV tailored to this role below.':r.score>=65?'Good match. A tailored CV will put the matching experience first.':'Partial match. Ask for a tailored CV, and I will reply on fit honestly.';
+let v=0;const to=r.score;const an=()=>{v+=Math.max(1,Math.round((to-v)/6));if(v>to)v=to;num.textContent=v;ring.style.setProperty('--p',v);if(v<to&&!reduce)requestAnimationFrame(an);else{num.textContent=to;ring.style.setProperty('--p',to)}};an()};
+document.getElementById('reqf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,note=document.getElementById('reqnote');
+const sub=encodeURIComponent(`CV request: ${f.rrole.value||'role'} at ${f.rco.value||'company'} (fit ${res?res.score:'-'}%)`);
+const jdTxt=jd.value.trim().replace(/\s+/g,' ');const body=encodeURIComponent(`Hi Kadher,\n\nPlease send me your CV tailored to this role.\n\nName: ${f.rname.value}\nEmail: ${f.remail.value}\nCompany: ${f.rco.value}\nRole: ${f.rrole.value}\nKeyword fit: ${res?res.score+'%':'-'}\n\nJob description (start):\n${jdTxt.slice(0,1200)}${jdTxt.length>1200?' ...':''}\n`);
+note.textContent='Opening your email app with the request ready. If nothing opens, email kadherbasha.ibrahim@gmail.com and paste the JD.';location.href=`mailto:kadherbasha.ibrahim@gmail.com?subject=${sub}&body=${body}`});
+}
 
 /* contact */
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,note=document.getElementById('note');const sub=encodeURIComponent('Opportunity'+(f.role.value?': '+f.role.value:'')+' – from '+f.name.value);const body=encodeURIComponent(f.message.value+'\n\n'+f.name.value+'\n'+f.email.value);note.textContent='Opening your email app. If nothing opens, write to kadherbasha.ibrahim@gmail.com.';location.href='mailto:kadherbasha.ibrahim@gmail.com?subject='+sub+'&body='+body});

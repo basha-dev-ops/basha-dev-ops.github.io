@@ -512,7 +512,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <label for="jd" style="color:var(--ink);font-weight:600">Job description</label>
 <textarea id="jd" placeholder="Paste the full job description here (at least 50 words)"></textarea>
 <div id="jderr" role="alert"></div>
-<div class="jdbar"><span id="wc">0 / 50 words</span><button class="btn coral" id="jdgo" type="button" disabled>Check my fit</button></div></div>
+<div class="jdbar"><span id="wc">0 words · minimum 50</span><button class="btn coral" id="jdgo" type="button" disabled>Check my fit</button></div></div>
 <div class="stp" hidden><div class="scanwrap"><div class="radar" aria-hidden="true"></div><ul class="scanlog"><li>Reading the job description</li><li>Extracting skills and tools</li><li>Matching against 12+ years of experience</li><li>Scoring the fit</li></ul></div></div>
 <div class="stp" hidden>
 <div class="resg"><div class="ring" id="ring"><div><span><b id="snum">0</b><b>%</b><br><small>keyword fit</small></span></div></div><p id="verdict"></p></div>
@@ -683,7 +683,7 @@ const open=e=>{e.preventDefault();show(0);err.textContent='';if(dlg.showModal)dl
 document.querySelectorAll('[data-cv]').forEach(a=>a.addEventListener('click',open));
 dlg.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open')));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-jd.addEventListener('input',()=>{const n=words();wc.textContent=`${n} / 50 words`;wc.classList.toggle('okc',n>=50);go.disabled=n<50;if(n>=50)err.textContent=''});
+jd.addEventListener('input',()=>{const n=words();wc.textContent=n>=50?`${n.toLocaleString()} words ✓ (no upper limit)`:`${n} words · minimum 50`;wc.classList.toggle('okc',n>=50);go.disabled=n<50;if(n>=50)err.textContent=''});
 let res=null;
 go.addEventListener('click',()=>{const n=words();if(n<50){err.textContent=`Please paste the full job description: at least 50 words (now ${n}).`;return}
 const t=' '+jd.value.toLowerCase()+' ';const hit=RX.filter(r=>r[1].test(t));const mine=hit.filter(r=>r[2]),gap=hit.filter(r=>!r[2]);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kadher Basha Ibrahim</title>
-<meta name="claude:search" content="A personal portfolio website for a DevOps and AI platform engineering lead. A scroll-driven story follows one code change through six stations, commit, build, secure, provision, deploy and observe, with small animated scenes at each stop. It also has a 3D-style keyboard of tool logos that types by itself, practice areas, delivery case studies, a career line, credentials and a contact form. Deep green and lime with a coral accent, like a transit map.">
+<meta name="claude:search" content="A personal portfolio website for a DevOps and AI platform engineering lead. A scroll-driven story follows one code change through six stations, commit, build, secure, provision, deploy and observe, with small animated scenes at each stop. It also has an award spotlight with photos, a 3D-style keyboard of tool logos that types by itself, practice areas, delivery case studies, a career line, credentials and a contact form. Deep green and lime with a coral accent, like a transit map.">
 <meta name="description" content="Kadher Basha Ibrahim, DevOps and AI Platform Engineering Lead with 12+ years in banking and payments: multi-cloud platforms on Azure, AWS and GCP, Backstage IDP, AI platform engineering with Azure OpenAI, LLMOps and MLOps, Kubernetes and GitOps, DevSecOps, observability and SRE.">
 <meta name="keywords" content="DevOps Lead, AI Platform Engineering, CKA, CKS, CKAD, Backstage, Argo, Kyverno, Istio, Cilium, Platform Engineering, Azure, AKS, Multi-Cloud, Kubernetes, GitOps, Argo CD, Terraform, Azure OpenAI, Agentic AI, LLMOps, MLOps, AIOps, DevSecOps, OpenTelemetry, Go, Python, FinOps, Databricks, Kafka">
 <meta name="author" content="Kadher Basha Ibrahim">
@@ -60,7 +60,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero h1{font-size:clamp(38px,5.4vw,64px)}
 .hero .role{color:var(--lime);font-weight:600;font-size:clamp(17px,1.8vw,20px);margin:10px 0 8px}
-.hero p{max-width:66ch;margin:0;color:#d5e9e2}
+.hero p{max-width:66ch;margin:12px 0 0;color:#d5e9e2}
 .cta{display:flex;flex-direction:column;gap:10px}
 .ribbon{margin-top:32px;display:grid;gap:10px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .row{display:flex;gap:10px;width:max-content;animation:slide 48s linear infinite}
@@ -116,9 +116,9 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 @keyframes type{0%{width:0}12%,100%{width:100%}}
 @keyframes type2{0%,12%{width:0}24%,100%{width:100%}}
 @keyframes type3{0%,24%{width:0}36%,100%{width:100%}}
-.ghost{display:flex;gap:8px;align-items:center;opacity:0;color:#7fa99d;animation:ghost 7s infinite}
-.ghost img{width:18px;height:18px;background:#fff;border-radius:5px;padding:2px}
-@keyframes ghost{0%,40%{opacity:0}46%,58%{opacity:1;color:#7fa99d}62%,100%{opacity:1;color:#e6f5c8}}
+.sugg{display:flex;gap:8px;align-items:center;opacity:0;color:#7fa99d;animation:sugg 7s infinite}
+.sugg img{width:18px;height:18px;background:#fff;border-radius:5px;padding:2px}
+@keyframes sugg{0%,40%{opacity:0}46%,58%{opacity:1;color:#7fa99d}62%,100%{opacity:1;color:#e6f5c8}}
 .tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;background:#0b5a4e;border:1px solid #2f7a6c}
 .pop{opacity:0;animation:pop3 7s infinite}
 .d1{animation-name:pop1}.d2{animation-name:pop2}.d3{animation-name:pop3}.d4{animation-name:pop4}
@@ -175,6 +175,25 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .end{display:grid;place-items:center;text-align:center;align-content:center;gap:14px;height:100%}
 .end b{font:800 clamp(40px,6vw,72px) 'Inter Tight',system-ui,sans-serif;color:var(--lime)}
+/* recognition */
+.rec{background:var(--bg)}
+.recg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.frames{position:relative;padding-bottom:56px}
+.frames figure{margin:0}
+.stagep{border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(0,40,34,.28);border:6px solid #fff;background:#dfe9e5;aspect-ratio:1158/770}
+.stagep img,.trophy img{display:block;width:100%;height:100%;object-fit:cover}
+.trophy{position:absolute;right:-12px;bottom:0;width:44%;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 36px rgba(0,40,34,.3);transform:rotate(3deg);aspect-ratio:4/3;background:#dfe9e5}
+.ribbonb{position:absolute;left:-10px;top:18px;background:var(--coral);color:#1b0a06;font:800 14px 'Inter Tight',system-ui,sans-serif;padding:8px 16px;border-radius:0 999px 999px 0;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.rec h2{font-size:clamp(30px,4vw,46px)}
+.rec .sub{color:var(--teal);font-weight:700;margin:0 0 12px}
+.rec p{margin:0 0 16px;color:var(--mute);font-size:17px}
+.medal{display:flex;gap:14px;align-items:center;margin:0 0 18px}
+.medal svg{flex:none}
+.others{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.others span{background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:14px}
+.awardchip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#0b5a4e;border:1px solid #2f7a6c;border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600;color:#fff;text-decoration:none}
+.awardchip:hover{background:#106b5d}
+@media(max-width:860px){.recg{grid-template-columns:minmax(0,1fr)}.trophy{right:0}}
 /* practice areas */
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .pil{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s}
@@ -266,13 +285,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.chapter{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:10px 0}.scenes{order:-1;max-height:none}.ctext{min-height:170px}.ct h3{font-size:26px;margin:2px 0 6px}.ct p{font-size:15px}.ct .use{display:none}.st .tile{width:40px;height:40px;border-radius:11px}.st span{font-size:12px}.stations::before,.fill{top:20px;height:8px}.train-dot{top:15px;width:18px;height:18px;margin-left:-9px}.sc{padding:14px}.code{font-size:12.5px}.clouds{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px}.cloud{padding:8px}.cloud .h span{display:none}.cluster{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px}.step{grid-template-columns:80px minmax(0,1fr) 22px}.scol{gap:10px}.scan{padding:12px}.find,.bubble{font-size:13px;padding:9px}.bubble img{width:22px;height:22px}.tag{font-size:13px;padding:5px 12px}.chart{height:120px}}
 @media(max-width:720px){.top{grid-template-columns:auto minmax(0,1fr)}.cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.career{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.kbd{transform:rotateX(22deg);padding:10px;gap:7px}.krow{gap:7px}.key{height:48px;border-radius:9px}.key img{width:24px;height:24px}}
 @media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.photo{width:92px;height:92px;font-size:32px}nav .brand{font-size:16px}nav .btn{padding:0 14px;font-size:14px}.creds,.pillars{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row,.clu .tile,.sc *,.screen .logos .tile,.scrollhint i::after{animation:none!important}.ln,.track b{width:100%!important}.ghost,.pop,.box,.find,.alert{opacity:1!important;transform:none!important}.chart path{stroke-dashoffset:0}.split b{width:100%}.ribbon{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row,.clu .tile,.sc *,.screen .logos .tile,.scrollhint i::after{animation:none!important}.ln,.track b{width:100%!important}.sugg,.pop,.box,.find,.alert{opacity:1!important;transform:none!important}.chart path{stroke-dashoffset:0}.split b{width:100%}.ribbon{overflow-x:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="brand" href="#top">Kadher Basha Ibrahim</a>
-<div class="links"><a href="#story">The story</a><a href="#lead">What I lead</a><a href="#skills">Skills</a><a href="#work">Case studies</a><a href="#contact">Contact</a></div>
+<div class="links"><a href="#story">The story</a><a href="#recognition">Recognition</a><a href="#lead">What I lead</a><a href="#skills">Skills</a><a href="#work">Case studies</a><a href="#contact">Contact</a></div>
 <a class="btn coral" href="Kadher_Basha_Ibrahim_CV.pdf" download>Download CV</a>
 </div></nav>
 
@@ -282,6 +301,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div>
 <h1>Kadher Basha Ibrahim</h1>
 <div class="role">DevOps &amp; AI Platform Engineering Lead · 12+ years in banking and payments</div>
+<a class="awardchip" href="#recognition"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.5A5 5 0 0 1 13 14.8V17h3v3H8v-3h3v-2.2A5 5 0 0 1 8.5 12H8a4 4 0 0 1-4-4V6h3zm0 5V8H6a2 2 0 0 0 1 1.7zm10 0v1.7A2 2 0 0 0 18 8z" fill="#e6f5c8"/></svg>Winner, Debutant Excellence Award · Fiserv Annual Awards 2024</a>
 <p>Leading DevOps and AI platform engineering, building the multi-cloud platform that product and AI teams ship on: Azure, AWS and GCP, a Backstage developer portal, GitOps on Kubernetes, security in every pipeline, and the foundation for GenAI and agentic AI. Based in Chennai, India, open to relocation.</p>
 </div>
 <div class="cta">
@@ -309,7 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="sc" data-i="0"><div class="scol">
 <div class="win"><div class="bar"><i></i><i></i><i></i>payments-api / retry.py</div>
 <div class="code"><span class="ln">def charge(card, amount):</span><span class="ln">&nbsp;&nbsp;for attempt in retry(max=3):</span><span class="ln">&nbsp;&nbsp;&nbsp;&nbsp;return gateway.pay(card, amount)</span>
-<span class="ghost"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R2l0SHViIENvcGlsb3Q8L3RpdGxlPjxwYXRoIGQ9Ik0yMy45MjIgMTYuOTk3QzIzLjA2MSAxOC40OTIgMTguMDYzIDIyLjAyIDEyIDIyLjAyIDUuOTM3IDIyLjAyLjkzOSAxOC40OTIuMDc4IDE2Ljk5N0EuNjQxLjY0MSAwIDAgMSAwIDE2Ljc0MXYtMi44NjlhLjg4My44ODMgMCAwIDEgLjA1My0uMjJjLjM3Mi0uOTM1IDEuMzQ3LTIuMjkyIDIuNjA1LTIuNjU2LjE2Ny0uNDI5LjQxNC0xLjA1NS42NDQtMS41MTdhMTAuMDk4IDEwLjA5OCAwIDAgMS0uMDUyLTEuMDg2YzAtMS4zMzEuMjgyLTIuNDk5IDEuMTMyLTMuMzY4LjM5Ny0uNDA2Ljg5LS43MTcgMS40NzQtLjk1MkM3LjI1NSAyLjkzNyA5LjI0OCAxLjk4IDExLjk3OCAxLjk4YzIuNzMxIDAgNC43NjcuOTU3IDYuMTY2IDIuMDkzLjU4NC4yMzUgMS4wNzcuNTQ2IDEuNDc0Ljk1Mi44NS44NjkgMS4xMzIgMi4wMzcgMS4xMzIgMy4zNjggMCAuMzY4LS4wMTQuNzMzLS4wNTIgMS4wODYuMjMuNDYyLjQ3NyAxLjA4OC42NDQgMS41MTcgMS4yNTguMzY0IDIuMjMzIDEuNzIxIDIuNjA1IDIuNjU2YS44NDEuODQxIDAgMCAxIC4wNTMuMjJ2Mi44NjlhLjY0MS42NDEgMCAwIDEtLjA3OC4yNTZabS0xMS43NS01Ljk5MmgtLjM0NGE0LjM1OSA0LjM1OSAwIDAgMS0uMzU1LjUwOGMtLjc3Ljk0Ny0xLjkxOCAxLjQ5Mi0zLjUwOCAxLjQ5Mi0xLjcyNSAwLTIuOTg5LS4zNTktMy43ODItMS4yNTlhMi4xMzcgMi4xMzcgMCAwIDEtLjA4NS0uMTA0TDQgMTEuNzQ2djYuNTg1YzEuNDM1Ljc3OSA0LjUxNCAyLjE3OSA4IDIuMTc5IDMuNDg2IDAgNi41NjUtMS40IDgtMi4xNzl2LTYuNTg1bC0uMDk4LS4xMDRzLS4wMzMuMDQ1LS4wODUuMTA0Yy0uNzkzLjktMi4wNTcgMS4yNTktMy43ODIgMS4yNTktMS41OSAwLTIuNzM4LS41NDUtMy41MDgtMS40OTJhNC4zNTkgNC4zNTkgMCAwIDEtLjM1NS0uNTA4Wm0yLjMyOCAzLjI1Yy41NDkgMCAxIC40NTEgMSAxdjJjMCAuNTQ5LS40NTEgMS0xIDEtLjU0OSAwLTEtLjQ1MS0xLTF2LTJjMC0uNTQ5LjQ1MS0xIDEtMVptLTUgMGMuNTQ5IDAgMSAuNDUxIDEgMXYyYzAgLjU0OS0uNDUxIDEtMSAxLS41NDkgMC0xLS40NTEtMS0xdi0yYzAtLjU0OS40NTEtMSAxLTFabTMuMzEzLTYuMTg1Yy4xMzYgMS4wNTcuNDAzIDEuOTEzLjg3OCAyLjQ5Ny40NDIuNTQ0IDEuMTM0LjkzOCAyLjM0NC45MzggMS41NzMgMCAyLjI5Mi0uMzM3IDIuNjU3LS43NTEuMzg0LS40MzUuNTU4LTEuMTUuNTU4LTIuMzYxIDAtMS4xNC0uMjQzLTEuODQ3LS43MDUtMi4zMTktLjQ3Ny0uNDg4LTEuMzE5LS44NjItMi44MjQtMS4wMjUtMS40ODctLjE2MS0yLjE5Mi4xMzgtMi41MzMuNTI5LS4yNjkuMzA3LS40MzcuODA4LS40MzggMS41Nzh2LjAyMWMwIC4yNjUuMDIxLjU2Mi4wNjMuODkzWm0tMS42MjYgMGMuMDQyLS4zMzEuMDYzLS42MjguMDYzLS44OTR2LS4wMmMtLjAwMS0uNzctLjE2OS0xLjI3MS0uNDM4LTEuNTc4LS4zNDEtLjM5MS0xLjA0Ni0uNjktMi41MzMtLjUyOS0xLjUwNS4xNjMtMi4zNDcuNTM3LTIuODI0IDEuMDI1LS40NjIuNDcyLS43MDUgMS4xNzktLjcwNSAyLjMxOSAwIDEuMjExLjE3NSAxLjkyNi41NTggMi4zNjEuMzY1LjQxNCAxLjA4NC43NTEgMi42NTcuNzUxIDEuMjEgMCAxLjkwMi0uMzk0IDIuMzQ0LS45MzguNDc1LS41ODQuNzQyLTEuNDQuODc4LTIuNDk3WiIvPjwvc3ZnPg==" alt="">&nbsp;&nbsp;&nbsp;&nbsp;log.audit("charge", attempt)&nbsp;&nbsp;Tab to accept</span></div></div>
+<span class="sugg"><img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R2l0SHViIENvcGlsb3Q8L3RpdGxlPjxwYXRoIGQ9Ik0yMy45MjIgMTYuOTk3QzIzLjA2MSAxOC40OTIgMTguMDYzIDIyLjAyIDEyIDIyLjAyIDUuOTM3IDIyLjAyLjkzOSAxOC40OTIuMDc4IDE2Ljk5N0EuNjQxLjY0MSAwIDAgMSAwIDE2Ljc0MXYtMi44NjlhLjg4My44ODMgMCAwIDEgLjA1My0uMjJjLjM3Mi0uOTM1IDEuMzQ3LTIuMjkyIDIuNjA1LTIuNjU2LjE2Ny0uNDI5LjQxNC0xLjA1NS42NDQtMS41MTdhMTAuMDk4IDEwLjA5OCAwIDAgMS0uMDUyLTEuMDg2YzAtMS4zMzEuMjgyLTIuNDk5IDEuMTMyLTMuMzY4LjM5Ny0uNDA2Ljg5LS43MTcgMS40NzQtLjk1MkM3LjI1NSAyLjkzNyA5LjI0OCAxLjk4IDExLjk3OCAxLjk4YzIuNzMxIDAgNC43NjcuOTU3IDYuMTY2IDIuMDkzLjU4NC4yMzUgMS4wNzcuNTQ2IDEuNDc0Ljk1Mi44NS44NjkgMS4xMzIgMi4wMzcgMS4xMzIgMy4zNjggMCAuMzY4LS4wMTQuNzMzLS4wNTIgMS4wODYuMjMuNDYyLjQ3NyAxLjA4OC42NDQgMS41MTcgMS4yNTguMzY0IDIuMjMzIDEuNzIxIDIuNjA1IDIuNjU2YS44NDEuODQxIDAgMCAxIC4wNTMuMjJ2Mi44NjlhLjY0MS42NDEgMCAwIDEtLjA3OC4yNTZabS0xMS43NS01Ljk5MmgtLjM0NGE0LjM1OSA0LjM1OSAwIDAgMS0uMzU1LjUwOGMtLjc3Ljk0Ny0xLjkxOCAxLjQ5Mi0zLjUwOCAxLjQ5Mi0xLjcyNSAwLTIuOTg5LS4zNTktMy43ODItMS4yNTlhMi4xMzcgMi4xMzcgMCAwIDEtLjA4NS0uMTA0TDQgMTEuNzQ2djYuNTg1YzEuNDM1Ljc3OSA0LjUxNCAyLjE3OSA4IDIuMTc5IDMuNDg2IDAgNi41NjUtMS40IDgtMi4xNzl2LTYuNTg1bC0uMDk4LS4xMDRzLS4wMzMuMDQ1LS4wODUuMTA0Yy0uNzkzLjktMi4wNTcgMS4yNTktMy43ODIgMS4yNTktMS41OSAwLTIuNzM4LS41NDUtMy41MDgtMS40OTJhNC4zNTkgNC4zNTkgMCAwIDEtLjM1NS0uNTA4Wm0yLjMyOCAzLjI1Yy41NDkgMCAxIC40NTEgMSAxdjJjMCAuNTQ5LS40NTEgMS0xIDEtLjU0OSAwLTEtLjQ1MS0xLTF2LTJjMC0uNTQ5LjQ1MS0xIDEtMVptLTUgMGMuNTQ5IDAgMSAuNDUxIDEgMXYyYzAgLjU0OS0uNDUxIDEtMSAxLS41NDkgMC0xLS40NTEtMS0xdi0yYzAtLjU0OS40NTEtMSAxLTFabTMuMzEzLTYuMTg1Yy4xMzYgMS4wNTcuNDAzIDEuOTEzLjg3OCAyLjQ5Ny40NDIuNTQ0IDEuMTM0LjkzOCAyLjM0NC45MzggMS41NzMgMCAyLjI5Mi0uMzM3IDIuNjU3LS43NTEuMzg0LS40MzUuNTU4LTEuMTUuNTU4LTIuMzYxIDAtMS4xNC0uMjQzLTEuODQ3LS43MDUtMi4zMTktLjQ3Ny0uNDg4LTEuMzE5LS44NjItMi44MjQtMS4wMjUtMS40ODctLjE2MS0yLjE5Mi4xMzgtMi41MzMuNTI5LS4yNjkuMzA3LS40MzcuODA4LS40MzggMS41Nzh2LjAyMWMwIC4yNjUuMDIxLjU2Mi4wNjMuODkzWm0tMS42MjYgMGMuMDQyLS4zMzEuMDYzLS42MjguMDYzLS44OTR2LS4wMmMtLjAwMS0uNzctLjE2OS0xLjI3MS0uNDM4LTEuNTc4LS4zNDEtLjM5MS0xLjA0Ni0uNjktMi41MzMtLjUyOS0xLjUwNS4xNjMtMi4zNDcuNTM3LTIuODI0IDEuMDI1LS40NjIuNDcyLS43MDUgMS4xNzktLjcwNSAyLjMxOSAwIDEuMjExLjE3NSAxLjkyNi41NTggMi4zNjEuMzY1LjQxNCAxLjA4NC43NTEgMi42NTcuNzUxIDEuMjEgMCAxLjkwMi0uMzk0IDIuMzQ0LS45MzguNDc1LS41ODQuNzQyLTEuNDQuODc4LTIuNDk3WiIvPjwvc3ZnPg==" alt="">&nbsp;&nbsp;&nbsp;&nbsp;log.audit("charge", attempt)&nbsp;&nbsp;Tab to accept</span></div></div>
 <div class="flex"><span class="tag pop d3"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRjM0RjI5IiBkPSJNMTI0LjczNyA1OC4zNzhMNjkuNjIxIDMuMjY0Yy0zLjE3Mi0zLjE3NC04LjMyLTMuMTc0LTExLjQ5NyAwTDQ2LjY4IDE0LjcxbDE0LjUxOCAxNC41MThjMy4zNzUtMS4xMzkgNy4yNDMtLjM3NSA5LjkzMiAyLjMxNCAyLjcwMyAyLjcwNiAzLjQ2MSA2LjYwNyAyLjI5NCA5Ljk5M2wxMy45OTIgMTMuOTkzYzMuMzg1LTEuMTY3IDcuMjkyLS40MTMgOS45OTQgMi4yOTUgMy43OCAzLjc3NyAzLjc4IDkuOSAwIDEzLjY3OWE5LjY3MyA5LjY3MyAwIDAxLTEzLjY4MyAwIDkuNjc3IDkuNjc3IDAgMDEtMi4xMDUtMTAuNTIxTDY4LjU3NCA0Ny45MzNsLS4wMDIgMzQuMzQxYTkuNzA4IDkuNzA4IDAgMDEyLjU1OSAxLjgyOGMzLjc3OCAzLjc3NyAzLjc3OCA5Ljg5OCAwIDEzLjY4My0zLjc3OSAzLjc3Ny05LjkwNCAzLjc3Ny0xMy42NzkgMC0zLjc3OC0zLjc4NC0zLjc3OC05LjkwNSAwLTEzLjY4M2E5LjY1IDkuNjUgMCAwMTMuMTY3LTIuMTFWNDcuMzMzYTkuNTgxIDkuNTgxIDAgMDEtMy4xNjctMi4xMTFjLTIuODYyLTIuODYtMy41NTEtNy4wNi0yLjA4My0xMC41NzZMNDEuMDU2IDIwLjMzMyAzLjI2NCA1OC4xMjNhOC4xMzMgOC4xMzMgMCAwMDAgMTEuNWw1NS4xMTcgNTUuMTE0YzMuMTc0IDMuMTc0IDguMzIgMy4xNzQgMTEuNDk5IDBsNTQuODU4LTU0Ljg1OGE4LjEzNSA4LjEzNSAwIDAwLS4wMDEtMTEuNTAxeiIvPjwvc3ZnPg==" alt="" width="18" height="18">feat: retry card charges</span><span class="tag pop d4">Pull request opened, review by Copilot</span></div>
 </div></div>
 
@@ -359,7 +379,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="sc" data-i="6"><div class="end">
 <b>Every change. Every day.</b>
 <p style="margin:0;color:#cfe5dd;max-width:44ch">The same governed line for 15+ payment applications, at 99.9% availability, with ~85% fewer failed changes.</p>
-<a class="btn coral" href="#lead">See what I lead</a>
+<a class="btn coral" href="#recognition">See how it was recognised</a>
 </div></div>
 
 </div>
@@ -367,6 +387,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="controls"><span id="prog">Scroll to move the change along the line</span><button type="button" id="skip">Skip the story</button></div>
 </div>
 </section>
+
+<section class="band rec" id="recognition"><div class="wrap recg">
+<div class="frames">
+<figure class="stagep"><img src="award-stage.jpg" alt="Kadher Basha Ibrahim receiving the Debutant Excellence Award on stage at the Fiserv Annual Awards 2024 in Chennai" loading="lazy" decoding="async" width="960" height="638"></figure>
+<span class="ribbonb">Winner · 2024</span>
+<figure class="trophy"><img src="award-trophy.jpg" alt="Fiserv Annual Awards 2024 Debutant Excellence Award trophy and certificate" loading="lazy" decoding="async" width="720" height="540"></figure>
+</div>
+<div>
+<p class="sub">Recognition</p>
+<h2>Debutant Excellence Award, Fiserv Annual Awards 2024</h2>
+<p>Named a winner of the Debutant Excellence Award in my first year at Fiserv, presented on stage at the annual awards in Chennai for my work with the LATAM business.</p>
+<p>The story above is the work behind it: one governed line to production, security in every pipeline, and payment platforms held at 99.9%.</p>
+<a class="btn coral" href="https://lnkd.in/p/euRwSgFE" target="_blank" rel="noopener">Read the LinkedIn post</a>
+<div class="others"><span>Circle of Excellence, Cognizant 2020</span><span>Business Unit Award, Cognizant 2018</span><span>CIS Innovation Award, Cognizant 2018</span></div>
+</div>
+</div></section>
 
 <section class="band" id="lead"><div class="wrap">
 <h2>What I lead</h2>
@@ -506,7 +542,7 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(u
 addEventListener('resize',update);
 const goTo=i=>{const span=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+(i+.08)/SEG*span,behavior:reduce?'auto':'smooth'})};
 stEl.addEventListener('click',e=>{const b=e.target.closest('.st');if(b)goTo(+b.dataset.i)});
-document.getElementById('skip').addEventListener('click',()=>document.getElementById('lead').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+document.getElementById('skip').addEventListener('click',()=>document.getElementById('recognition').scrollIntoView({behavior:reduce?'auto':'smooth'}));
 update();setChapter(0);
 
 /* pillars */
